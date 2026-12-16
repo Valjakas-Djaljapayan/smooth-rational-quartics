@@ -1,0 +1,29 @@
+Python 3.8.3
+
+supplement/verify_local_identities.py
+PASS marked ADE through rank 64: 1242 marked vertices including symmetries
+Theta = 0: [('A', 1, 1), ('A', 2, 1)]
+2c = mu: [('A', 1, 1)]
+
+supplement/verify_quintic_indices.py
+PASS 589 marked ADE rows and 21 prime powers
+PASS denominator obstructions for 581 singletons and 535 pairs
+ P   R   max(2^a 3^b)   max(i)
+ 1  40             72      360
+ 7  22             24      840
+11  10              6      330
+13  16             12      780
+17   8              6      510
+PASS Proposition 8.5 arithmetic: i <= 840, 8 <= b_min <= 672, 4 divides b_min
+
+supplement/verify_ribbon.py
+PASS: normal coordinates and all six directional derivatives
+PASS: both derivative kernels and the net in eq:uniformnet
+PASS: tangent-plane matrix, determinant and kernel identities
+PASS: even and odd blocks, determinants and rank witnesses
+
+supplement/verify_two_fibres.py
+nodal — 145 raw rows, 145 admissible rows, 2 zero gaps, 1 surviving unordered pair(s)
+  smooth with roots 1,1 / smooth with roots 1,1, weights (1/2, 1/2), c_D=2, rank required=8
+cuspidal — 102 raw rows, 98 admissible rows, 1 zero gaps, 0 surviving unordered pair(s)
+PASS — the sole numerical case has two A1 points away from D on each R.

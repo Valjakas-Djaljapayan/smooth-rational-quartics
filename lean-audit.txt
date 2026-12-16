@@ -1,0 +1,7 @@
+AUDIT OK 1582 modules. 21143 safe declarations. 6961 unsafe declarations excluded. Axioms [propext,
+ Quot.sound,
+ Classical.choice]
+'Quartic.RationalCurve.quartic_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartic.RationalCurve.quartic_complete_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartic.Normal.ThetaGap.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartic.Normal.ThetaGap.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]

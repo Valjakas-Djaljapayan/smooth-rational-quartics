@@ -1,0 +1,29 @@
+Number,TeX label,Status,Selected source modules
+1.1,thm:quartic_complete,Corresponding result,RationalChart RationalTwist RationalQuartic RationalIdeal
+1.2,cor:macaulay,Corresponding result,Macaulay
+1.3,thm:normal_quartic,Covered by a stronger result,RationalQuartic RationalMain
+2.1,lem:quadric,Corresponding result,RationalQuartic RationalMain LineEquation
+2.2,lem:carrier,Corresponding result,RationalCarrier ChartCarrier ChartCarrierSmooth
+2.3,lem:degree,Corresponding result,RationalCarrier ConormalPolynomial ConormalCharts ConormalFrame ConormalOrder ConormalCarrier
+3.1,lem:budgets,Partial,CorrIntersection MilnorBalls MilnorGlobal MilnorLevels MilnorNearby MoreGerm
+3.2,lem:ade,Partial,ArcClassification CyclicAtlasFormal ResidueADE ResidueForm MilnorADEPartial MilnorADEEuler MilnorADE
+3.3,lem:extract,Partial,LerayCover LerayEdge LerayRestriction LerayGenus LerayLocalize LerayResidual MatrixCorrection MatrixCorrectionSquare MatrixCorrectionADE MatrixCorrectionTheta ThetaStrict
+3.4,lem:matrix,Corresponding result,MatrixRiemann MatrixWeil MatrixWeilScaling MatrixWeilMap MatrixNumerical MatrixCartierPaper MatrixWeilBound MatrixWeilEffective MatrixRationalIntersection MatrixSingle ThetaGap ThetaMatrix
+3.5,lem:order,Corresponding result,Normal
+3.6,prop:double,Partial,WeightedBlowup DoubleArc DoubleCover DoubleBranch SplitRank SplitBranch SplitSix SplitSeven SplitEight SplitCube MilnorChange MilnorDoubleContact MilnorSharpGeneral TakeDoubleTheta ThetaStrict ThetaBoundary
+3.7,prop:triple,Partial,TripleArc TripleFinite TripleGradient TripleStrictLength MilnorCritical MilnorTripleQuartic MilnorTripleIsolated MilnorIsolated TakeTripleFinal MoreTripleIndex ThetaStrict ThetaBoundary
+3.8,prop:normal_ruled,Partial,ConeFunctionField ConeDegree ConeCarrier EllipticField EllipticRatios NormalRuled
+3.9,cor:class,Corresponding result,RationalDivisor RationalInfinite WeilPeriodClass WeilPeriodBackward
+3.10,cor:quartic_pencil,Corresponding result,RationalMain
+3.11,cor:linear_normality,Corresponding result,CarrierSections SectionDegenerate SectionPlaneMove SectionDefectPolynomial SectionDefectHigh SectionFactorGlobal SectionFactorShift SectionChart SectionNormal SectionCorollary
+4.1,lem:unique_lift,Corresponding result,ChartDepth ChartGeneric ChartCurveNormal ChartLift RationalLift RationalPullback
+4.2,lem:descent,Corresponding result,Conductor
+4.3,prop:descent-order,Corresponding result,WeilPeriodNormalization WeilPeriodProjective ProjectiveChart ProjectiveDimension ProjectiveOrder ProjectiveResidue ProjectiveUnit ProjectiveDescent
+5.1,nm:thm:genuszero-quartic,Covered by a stronger result,RationalMain
+6.1,thm:genusone,Covered by a stronger result,RationalMain
+7.1,thm:genustwo,Covered by a stronger result,RationalMain
+8.1,prop:index-degree,Corresponding result,CarrierBezout GeneralFiniteAway RootAtlasCover RootCechGrade RootAtlasTransition RootError RootObstruction RootLifting RootTower RootAtlasTower RootPolynomial RootGlobal RootAtlasPower RootCone RootCartierSmooth RootIndex
+8.2,cor:quintic,Corresponding result,RationalQuintic RationalCartier ChartSymbolic ChartCartier ChartLocalPrime ChartStalk
+8.3,prop:higher,Partial,CorrIntersection MilnorPencil MilnorBalls MilnorManifold MilnorLocalManifold MilnorSupportEquiv MilnorDirectImage MilnorCanonicalDimension MilnorChernClass MilnorChernBetti MilnorGlobal MilnorLevels MilnorNearby MilnorHolomorphic MilnorPositive MilnorChernSimple MilnorFSFrame MilnorMeasures MoreGerm
+8.4,cor:finite,Corresponding result,RootSurface RootIndex SurfaceADEChange SurfaceADEPoints SurfaceLength PolarProduct PolarGeneral PolarTransport CorrUniversalBudget CorrSurfaceBound CorrBezoutBound PolarComplete SurfaceComplete
+8.5,prop:quintic-bound,Corresponding result,RationalQuintic SurfaceADEPoints SurfaceLength PolarFiveRegular PolarFiveHilbert PolarFiveSocle PolarFivePairing PolarFiveLength PolarProduct SyzygyRank QuinticFew QuinticMany PolarTransport PolarComplete SurfaceComplete

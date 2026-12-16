@@ -1,0 +1,2246 @@
+% !TeX program = pdflatex
+% Intended journal: Transactions of the American Mathematical Society
+% The bibliography is embedded. Compile with pdfLaTeX until the references stabilize.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{lmodern,amsmath,amssymb,mathtools,array}
+\usepackage{microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfsubject={Algebraic geometry, MSC 14M10},
+ pdfkeywords={set-theoretic complete intersection, rational quartic, surface singularity},
+ pdftitle={Smooth rational quartics and set-theoretic complete intersections},pdfauthor={Valjakas Djaljapayan}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\length}{\operatorname{length}}
+\title[Rational quartics and set-theoretic intersections]{Smooth rational quartics and set-theoretic complete intersections}
+\author{Valjakas Djaljapayan}
+\address{Department of Mathematics, National Central University, No. 300, Zhongda Road, Zhongli District, Taoyuan City 320317, Taiwan}
+\email{115281004@cc.ncu.edu.tw}
+\date{}
+\subjclass[2020]{Primary 14M10; Secondary 14H50, 14J17, 32S25}
+\keywords{Set-theoretic complete intersection, rational quartic, Milnor fibre,
+conductor, surface singularities, del Pezzo surface, conic fibration}
+\begin{document}
+\begin{abstract}
+Let $C$ be a smooth rational quartic in projective three-space over
+an algebraically closed field of characteristic zero. We prove that
+if two homogeneous equations cut out $C$ set-theoretically, then each
+has degree at least five. In particular, no surface of degree four
+admits a hypersurface section supported on $C$, regardless of the
+degree of the second hypersurface. On a normal quartic containing
+$C$, the difference between the class of $C$ and the hyperplane
+class has infinite order. We prove this by comparing the local
+corrections to adjunction with the vanishing of the gradient along
+$C$ and the negative indices of the Milnor intersection forms.
+For a nonnormal quartic, the geometric genus of a general plane
+section is zero, one or two. In the first two cases we study descent
+from the normalization, using the geometry of a rational quartic
+and its double structures. In the last case the singular line gives
+a conic fibration, and an intersection inequality forces a double
+fibre incompatible with the lifted curve. We also show that if a normal
+quintic with only Du Val singularities along $C$ admits such a
+section, the least degree of the second hypersurface lies between
+eight and $672$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+How small can the degrees of two equations defining a space curve
+be if one only prescribes their common zero set? Consider the
+smooth rational quartic
+\begin{equation}\label{eq:macaulay}
+ C_0=\{[s^4:s^3t:st^3:t^4]\mid [s:t]\in\PP^1\}\subset\PP^3.
+\end{equation}
+This is Macaulay's curve. It lies on the smooth quadric
+$x_0x_3=x_1x_2$, and the quadric together with the two cubics
+\[
+ x_1^3-x_0^2x_2,\qquad
+ x_2^3-x_1x_3^2
+\]
+cuts it out. On the open set $x_0\ne0$, the quadric and the first
+cubic already suffice. At $x_0=0$ the same two equations leave a
+whole line. The difficulty is to remove every residual component
+while still using just two equations. For accounts of this problem
+see \cite{HH} and \cite[Example~5.3(c)]{HPModules}.
+
+Our bound applies to every smooth rational quartic and is uniform
+in the degree of the other equation.
+
+\begin{theorem}\label{thm:quartic_complete}
+Let $k$ be an algebraically closed field of characteristic zero, and
+let $C\subset\PP^3_k$ be a smooth rational quartic. If homogeneous
+forms $F,G$ of positive degree satisfy $V(F,G)_{\rm red}=C$, then
+\[
+                         \min\{\deg F,\deg G\}\ge5.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:macaulay}
+Every pair of homogeneous equations defining Macaulay's curve
+\eqref{eq:macaulay} set-theoretically in characteristic zero has
+both degrees at least five.
+\end{corollary}
+
+The main step in Theorem~\ref{thm:quartic_complete} is to exclude a
+quartic equation paired with an equation of arbitrary degree. In
+geometric terms, if $S$ is an integral quartic containing $C$, every
+hypersurface
+containing $C$ and meeting $S$ properly also cuts out a curve on $S$
+distinct from $C$. Indeed, a proper hypersurface section on $S$
+is pure of dimension one. The assertion allows the two surfaces
+to have common singular points on $C$.
+
+\subsection{Earlier results}
+Craighero and Gattazzo excluded two quartic equations for the
+particular curve $C_0$ in \cite{CG86}. They subsequently excluded
+a cubic equation for every smooth rational quartic, with no bound
+on the other degree \cite{CG89}. The cases of degrees one and two
+follow from the geometry of the unique quadric through the curve
+(Lemma~\ref{lem:quadric}).
+
+A second line of work fixes the singularities of one of the two
+surfaces. Boraty\'nski \cite[Corollary~3.4]{Boratynski} treated
+surfaces with ordinary singularities when the curve is not contained
+in the singular locus. Under this latter condition Hartshorne and
+Polini \cite[Corollaries~7.9 and~7.10]{HPDiv} also allow ordinary
+nodes. Their genus bound excludes the pair $(\deg C,g(C))=(4,0)$.
+For a quartic surface with rational singularities, Jaffe proved that
+a smooth curve cut out set-theoretically by a hypersurface must be
+linearly normal \cite[Theorem~11.11]{Jaffe}. This excludes a rational
+quartic, since $h^0(C,\OO_C(1))=5$. His Remark~11.10 singles out the
+intersection of two normal quartics along such a curve. We use the
+numbering of the preprint of \cite{Jaffe} throughout.
+
+\subsection{The normal case}
+We work over $\CC$ until the field reduction in
+Section~\ref{sec:conclusion}. Call an integral surface $S$ a
+\emph{carrier} of $C$ if some form $G$ of positive degree satisfies
+$(S\cap V(G))_{\rm red}=C$. Such a form will be called a
+\emph{companion} for $C$ on $S$. We first prove the following
+statement independently of the nonnormal case.
+
+\begin{theorem}\label{thm:normal_quartic}
+No smooth rational quartic in $\PP^3_{\CC}$ has a normal quartic
+carrier.
+\end{theorem}
+
+On a normal quartic $S$ containing $C$, a companion of degree $b$
+would cut out $bC$ by degree. Thus the obstruction is precisely the
+infinite order of $[C]-[H_S]$ in $\operatorname{Cl}(S)$, where $H_S$
+is a hyperplane section (Corollary~\ref{cor:class}). Combined with
+Jaffe's theorem for curves of degree greater than four, the result
+gives linear normality for every smooth integral curve cut out
+set-theoretically on a normal quartic
+(Corollary~\ref{cor:linear_normality}).
+
+Here is the numerical reason that quartic surfaces are accessible.
+The relation $bC\sim bH_S$ fixes $C^2=4$, whereas a smooth rational
+curve on a smooth quartic has self-intersection $-2$. On a resolution
+the difference is accounted for by corrections $c_p$ to adjunction.
+Let $r_p$ be the order of the gradient along $C$ and $\nu_p$ the
+negative index of the local Milnor form. The normal bundle of $C$
+and the topology of a smooth quartic impose the bounds
+\[
+ \sum_p c_p=6,\qquad \sum_p r_p\le9,\qquad \sum_p\nu_p\le19 .
+\]
+The combination $\Theta_p=\nu_p+2r_p-6c_p$ therefore has sum at
+most one. Its coefficients make the contribution zero at a marked
+$A_1$ or $A_2$ point and nonnegative at all rational double points.
+After the ruled and K3 cases have been dealt with, one singularity
+of geometric genus one remains. In Section~\ref{sec:normal} we
+extract an exceptional divisor of arithmetic genus one at this
+point and prove that its contribution exceeds one.
+
+\subsection{The nonnormal case}
+The normalization $\nu:T\to S$ separates the divisor problem from
+the question of descent. A companion forces the reduced inverse
+image of $C$ to be a single copy $C'$ of $C$. Even if a multiple of
+$C'$ is a hypersurface section upstairs, the defining section still
+has to descend across the conductor. In Section~\ref{sec:normalization}
+we express the least possible companion degree on a fixed surface in
+terms of a divisor class and local unit groups. When some power
+descends, a calculation with the residue fields detects exactly
+which powers descend. This distinction matters for a nonreduced
+conductor.
+
+The geometric genus of a general plane section determines the rest
+of the argument. In genus zero, $T$ is a surface of minimal degree.
+The projection of its rulings, or the geometry of the Veronese
+surface, forces a companion of degree at most three. In genus one,
+the exceptional roots of a degree-four del Pezzo surface force
+$2C'\sim 2H$, with $H=\nu^*H_S$. If the resulting quadric fails to
+give a quartic companion by squaring, a component of the conductor
+splits. We show that the tangent planes of the double structure on
+$C'$ preclude this splitting for every projection centre.
+
+In genus two, blowing up the singular line gives a conic fibration.
+The divisor of the companion can acquire up to two additional
+components on this model. We bound their intersection corrections
+using the rank of the exceptional lattice. Equality forces a section
+to pass through a smooth point of a double fibre, which is impossible.
+
+\subsection{Consequences for higher degrees}
+Section~\ref{sec:conclusion} completes the proof and considers the
+next degree. For a normal surface of degree $s$ carrying $C$, let
+$i$ be the least positive integer making $iC$ Cartier. We show that
+the least companion degree is $4i/s$. A normal quintic carrier
+would therefore have $5\mid i$ and $i\ge10$, since $i=5$ would
+produce a quartic companion. We also obtain an explicit upper bound
+for the least companion degree in terms of $s$ when the surface is
+normal and has only Du Val points along $C$. For $s=5$ we use the
+denominators of the adjunction corrections to bound the least
+companion degree by $672$ in this case
+(Proposition~\ref{prop:quintic-bound}). A uniform bound for the
+smaller defining degree in the unrestricted problem remains open.
+
+\section{Geometry and the conormal divisor}\label{sec:geometry}
+
+\begin{lemma}\label{lem:quadric}
+A smooth rational quartic \(C\subset\PP^3\) lies on a unique
+quadric. That quadric is smooth, and \(C\) has bidegree \((1,3)\),
+up to interchanging the rulings. Moreover,
+\begin{equation}\label{eq:normal}
+ N_{C/\PP^3}\simeq\OO_{\PP^1}(7)\oplus\OO_{\PP^1}(7).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The curve is nonplanar. Since
+\(h^0(\PP^3,\OO(2))=10>h^0(C,\OO_C(2))=9\), it lies on a
+quadric. Two independent quadrics would have no common component
+and their complete intersection of degree four would equal \(C\),
+contradicting its genus. A reducible quadric cannot contain a
+nonplanar integral curve.
+
+Suppose that the quadric is a cone. If \(C\) passes through its
+vertex \(p\), projection from \(p\) maps \(C\) to the smooth plane
+conic of rulings. Planes through \(p\) have exactly one simple
+base point on \(C\). Embedded smoothness gives a linear form of
+order one at \(p\). Removing that point leaves a line bundle of
+degree \(3\), which cannot be pulled back from the conic's
+degree-two hyperplane bundle. If \(C\) avoids the vertex, use the
+resolution \(\mathbb F_2\), with negative section \(E\), fibre \(f\),
+and hyperplane class \(E+2f\). Its strict transform has class
+\(aE+4f\). Disjointness from \(E\) forces \(a=2\).
+Adjunction then gives genus one, again a contradiction.
+
+On the smooth quadric, degree and genus give
+\(a+b=4\), \((a-1)(b-1)=0\), hence bidegree \((1,3)\).
+The normal-bundle assertion follows from
+\cite[Theorem 4]{EV}. The splitting of a smooth rational degree-\(n\)
+space curve is
+\(\OO_{\PP^1}(2n-1-e)\oplus\OO_{\PP^1}(2n-1+e)\), with
+\(0\le e\le n-4\). At \(n=4\) this is \eqref{eq:normal}.
+\end{proof}
+
+\subsection{The derivative along the curve}
+From now on let $F$ be a quartic form defining $S=V(F)$ and
+$b=\deg G$. Denote the ideal sheaf of $C$ in $\PP^3$ by
+$\mathcal I_C$. When $F$ vanishes on $C$, its class modulo
+$\mathcal I_C^2$ defines the normal derivative
+\[
+ \partial_C F\in H^0\bigl(C,(\mathcal I_C/\mathcal I_C^2)(4)\bigr)
+              =H^0(C,N^\vee_{C/\PP^3}(4)).
+\]
+If this section is nonzero, its zero scheme is an effective divisor
+$Z_F$ on $C$. In a local frame the ideal of $Z_F$ is generated by
+the two entries of $\partial_C F$.
+
+\begin{lemma}\label{lem:carrier}
+If $V(F,G)_{\rm red}=C$ for a smooth rational quartic $C$ and
+$b>0$, then $F$ is irreducible and $S$ is smooth at the generic
+point of $C$. On the smooth locus of $S$ the divisor of $G|_S$
+is the restriction of $bC$.
+\end{lemma}
+\begin{proof}
+The forms have no common factor. Every irreducible factor of $F$
+defines a surface whose proper intersection with $V(G)$ is a
+nonempty curve supported on $C$. Thus each such factor vanishes
+on $C$. Let $q$ define the unique quadric $Q$ of
+Lemma~\ref{lem:quadric}. If $q$ divided $F$, then $G|_Q$ would
+have a divisor of bidegree $(b,b)$ supported on a curve of bidegree
+$(1,3)$. This is impossible. Every factor of $F$ therefore has
+degree at least three, which forces irreducibility.
+
+If $F$ had order at least two at the generic point of $C$, then
+$F|_Q$ would vanish along $2C$. The residual divisor would have
+bidegree $(4,4)-2(1,3)=(2,-2)$, which is not effective.
+Thus $\partial_C F$ is generically nonzero. By B\'ezout the
+intersection has degree $4b$, so its multiplicity along $C$ is $b$.
+\end{proof}
+
+\begin{lemma}\label{lem:degree}
+Under the assumptions of Lemma~\ref{lem:carrier},
+\begin{equation}\label{eq:d}
+    \Supp Z_F=C\cap\Sing S,\qquad \deg Z_F\le9.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:normal} the section $\partial_C F$ is represented
+by two binary forms of degree $16-7=9$, at least one of which is
+nonzero. Their greatest common divisor defines $Z_F$. Since $F$
+vanishes identically on $C$, the tangent derivative vanishes, so
+the normal derivative detects exactly the singular points of $S$
+on $C$.
+\end{proof}
+
+At a point of $C$ with analytic coordinates $(x,y,t)$ in which
+$C$ is given by $x=y=0$, write $F=xU+yV$. The multiplicity of
+$Z_F$ is
+\[
+ \min\{\ord_t U(0,0,t),\ord_t V(0,0,t)\}.
+\]
+This is also the order of the Jacobian ideal of $F$ restricted to
+$C$, a description we shall use after changing coordinates.
+
+\section{Intersection corrections and the normal quartic obstruction}\label{sec:normal}
+
+Throughout this section $S$ is an integral
+normal quartic and $C\subset S$ is a smooth rational quartic admitting
+a companion equation $G$ of degree $b$. Write $H_S=\OO_S(1)$.
+By Lemma~\ref{lem:carrier}, $bC\sim bH_S$ as Weil divisors, so $C$ is
+$\mathbb Q$-Cartier and $C^2=4$. All intersections of
+$\mathbb Q$-Cartier divisors on a normal surface are taken on a resolution.
+
+\subsection{Three intersection estimates}
+For a resolution $\pi:M\to S$, put
+\[
+ \pi^*C=\widetilde C+Z,\qquad K_M=\pi^*K_S+A.
+\]
+Here $Z$ and $A$ are exceptional rational divisors (the latter is the
+relative canonical divisor). The proper transform of a smooth curve
+under a proper birational surface morphism is isomorphic to the curve. Indeed, the induced morphism of integral curves is proper and birational, hence
+finite, and its target is normal. For each singular point $p$ write
+$Z_p,A_p$ for the parts supported over $p$ and set
+\begin{equation}\label{eq:correction}
+ c_p=(Z_p-A_p)\widetilde C.
+\end{equation}
+In particular $c_p=0$ if $p\notin C$. To see that $c_p$ is intrinsic,
+blow up a point by $\rho$ with exceptional curve $F_0$. The new
+relative canonical divisor is $\rho^*A+F_0$, and the new correction
+divisor for $C$ is $\rho^*Z+\epsilon F_0$, where $\epsilon=1$ at a
+point of $\widetilde C$ and $\epsilon=0$ elsewhere. In the latter case
+$F_0$ misses the new strict transform. The projection formula and passage
+to a common resolution give the assertion.
+
+Let $r_p$ be the minimum of the orders of the three local partial
+derivatives of a defining equation along the smooth germ $C$ at $p$,
+and set $r_p=0$ off $C$. The order is invariant under analytic coordinate
+changes and multiplication of the equation by a unit. It is the
+conormal order in Lemma~\ref{lem:degree}.
+Let $\nu_p$ be the negative index of the real intersection form of the
+local Milnor fibre at $p$. The isolated hypersurface singularities have
+Milnor number $\mu_p$ and geometric genus $p_g(S,p)$. Durfee's identity
+\cite[Proposition~3.1]{Durfee1978} states
+\begin{equation}\label{eq:durfee}
+ \nu_p=\mu_p-2p_g(S,p).
+\end{equation}
+In particular it is unnecessary to suppose that the local Milnor
+form is nondegenerate.
+
+\begin{lemma}[Global estimates]\label{lem:budgets}
+Under the above assumptions,
+\begin{equation}\label{eq:budgets}
+ \sum_p c_p=6,\qquad \sum_p r_p\le9,\qquad \sum_p\nu_p\le19.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $K_S\sim0$ by hypersurface adjunction, the projection formula
+and smooth-curve adjunction give
+\[
+ 4=\widetilde C^2+Z\widetilde C,\qquad
+ -2=\widetilde C^2+A\widetilde C.
+\]
+Subtracting proves the first identity. The second is
+Lemma~\ref{lem:degree}. For the third, choose disjoint sufficiently
+small Milnor balls at the singularities and a general one-parameter
+quartic smoothing. The perturbing section can be chosen nonzero at
+all of the singular points, so locally, after multiplying the
+original equation by a unit, this family is a Milnor smoothing.
+The local fibres embed in the smooth quartic. Negative definite
+subspaces of their real homology retain their intersection forms and
+are pairwise orthogonal. Thus their direct sum injects by
+nondegeneracy. A smooth quartic is a K3 surface and its real intersection
+form has negative index $19$. This proves the last inequality.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:theta}
+ \Theta_p=\nu_p+2r_p-6c_p.
+\end{equation}
+Then $\sum_p\Theta_p\le1$ by \eqref{eq:budgets}.
+
+\begin{lemma}[Marked rational double points]\label{lem:ade}
+At a Du Val point on a smooth embedded curve,
+\[
+ \Theta\ge0,\qquad c\le\mu/2,
+\]
+with equality in the second inequality only at a marked $A_1$ point.
+At a Du Val point off the curve $\Theta=\mu>0$.
+\end{lemma}
+\begin{proof}
+The classification of smooth marked Du Val pairs and their equations
+is given in \cite[Theorem~4.1 and Proposition~5.2]{Jaffe}.
+The correction is the corresponding inverse positive Cartan diagonal
+entry, since the resolution is crepant and the proper transform
+meets its marked component once and no other component. The entries
+appear in the table, with surface type $A_{n-1}$ in the first row.
+\[
+\begin{array}{c|c|c|c}
+ \text{mark}&\mu&r&c\\\hline
+ A_{n-1,j}\ (1\le j\le n/2)&n-1&j&j(n-j)/n\\
+ D_{n,1}\ (n\ge4)&n&2&1\\
+ D_{n,n}\ (n\ge5)&n&\lfloor n/2\rfloor&n/4\\
+ E_{6,1}&6&2&4/3\\
+ E_{7,1}&7&3&3/2
+\end{array}
+\]
+All $D_4$ markings are equivalent, and no smooth curve passes
+through an $E_8$ point. For example, the $A$ equation in coordinates
+with the curve $(u,v)=(0,0)$ and parameter $t$ can be written
+$uv+ut^j+vt^{n-j}=0$. For the remaining rows one may use
+\[
+\begin{array}{c|l}
+ D_{n,1}&v^2+t^2u+u^{n-1}\\
+ D_{2j,2j}&v^2+2it^j u+tu^2\\
+ D_{2j+1,2j+1}&v^2+2it^j v+tu^2\\
+ E_{6,1}&v^2+2it^2v+u^3\\
+ E_{7,1}&v^2+u^3+ut^3.
+\end{array}
+\]
+These give the indicated gradient orders. In the $A$ row,
+\[
+ \Theta=n-1-4j+6j^2/n.
+\]
+For $j=1$ this equals $(n-2)(n-3)/n$. For $j\ge2$, the
+arithmetic--geometric mean inequality gives
+$\Theta\ge(2\sqrt6-4)j-1>0$. The other rows give respectively
+$n-2$, $n+2\lfloor n/2\rfloor-3n/2$, $2$, and $4$, all positive.
+For the correction bound in type $A$, $c\le n/4\le(n-1)/2$,
+with equality possible only for $n=2$. In the other rows the
+correction bound is strict by inspection.
+\end{proof}
+
+\subsection{A genus-one extraction}
+The following calculation applies to ordinary and weighted blowups,
+without classifying the residual ADE configurations.
+
+\begin{lemma}[Extraction formula]\label{lem:extract}
+Let $(S,O)$ be an isolated hypersurface singularity of dimension two with
+$p_g(S,O)=1$. Suppose a proper birational extraction $\sigma:S'\to S$
+is an isomorphism away from $O$. Assume $S'$ is normal and Gorenstein
+near the exceptional locus and has an effective Cartier exceptional divisor
+$E=\sum_i m_i R_i$ with full exceptional support, satisfying
+\begin{equation}\label{eq:extractass}
+ h^1(E,\OO_E)=1,\qquad K_{S'}=\sigma^*K_S-E.
+\end{equation}
+Then the residual singularities $P$ on $E$ are Du Val, and
+\begin{equation}\label{eq:extractnu}
+ \nu_O=9+E^2+\chi(E_{\mathrm{red}})+\sum_P\mu_P,
+\end{equation}
+where $\chi$ denotes the topological Euler characteristic.
+Suppose additionally that a smooth marked curve with a Cartier
+multiple passes through $O$, its lift $C'$ is smooth, and $EC'=1$.
+Set $B=(-R_iR_j)$, $v_i=C'R_i$, $Q=v^tB^{-1}v$, with rational
+intersections on $S'$. Let $(c',r',\nu')$ be the marked invariants
+at the unique point $P_C$ of $C'\cap E$, taken to be zero if
+$S'$ is smooth there. Then
+\begin{equation}\label{eq:extractc}
+ c=c'+1+Q.
+\end{equation}
+If $r\ge r'+k$, it follows that
+\begin{equation}\label{eq:extracttheta}
+ \Theta_O\ge\Theta'+3+E^2+\chi(E_{\mathrm{red}})+2k-6Q
+                  +\sum_{P\ne P_C}\mu_P.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work over a sufficiently small Stein representative of the germ.
+The exact sequence for the Cartier divisor $E$ gives a surjection
+$H^1(S',\OO_{S'})\to H^1(E,\OO_E)$, since the higher direct images
+in degree two vanish for a proper morphism with fibres of dimension
+at most one. If $\tau:M'\to S'$ is a resolution, Leray gives
+\[
+ 1=p_g(S,O)=h^1(S',\OO_{S'})+\sum_P p_g(S',P).
+\]
+Thus $p_g(S',P)=0$. Rational Gorenstein surface singularities are
+Du Val. Resolve them crepantly. The relative canonical square on
+this resolution equals $E^2$. Replacing each residual singular point
+by its ADE tree increases the Euler characteristic of the exceptional
+support by $\mu_P$. Laufer's formula for isolated complete intersections
+\cite[Theorem~2.2]{Durfee1978} is
+\[
+ \mu_O=12p_g+K_{\rm rel}^2+\chi(E_{\rm full,red})-1.
+\]
+This holds on the chosen resolution as further blowups to make
+the exceptional locus a good divisor increase $\chi$ and decrease
+$K_{\rm rel}^2$ by one at each step. Equation \eqref{eq:durfee} now
+implies \eqref{eq:extractnu}.
+
+The rational intersection matrix of the $R_i$ is negative definite,
+by negative definiteness on a full resolution and pullback of the
+$R_i$ (they are $\mathbb Q$-Cartier on $S'$). Distinct curves have
+nonnegative rational intersections, with strict positivity at an
+actual intersection, by the inverse Cartan matrices of residual
+singularities. In particular $v_i\ge0$ and $\sum m_iv_i=1$.
+Write $\sigma^* C=C'+\sum a_i R_i$. Intersecting with each exceptional
+component gives $Ba=v$. Write $\tau^*C'=\widetilde C+Z'$ on the crepant
+resolution. The full correction divisor $Z-A$ over $O$ is then
+$Z'+\tau^*(E+\sum a_i R_i)$. Here $Z'\widetilde C=c'$ because
+$\widetilde C$ can meet the exceptional set of $\tau$ only over $P_C$.
+By the projection formula,
+\[
+ c-c'=\left(E+\sum a_iR_i\right)C'=1+v^tB^{-1}v.
+\]
+Substituting in \eqref{eq:theta} proves \eqref{eq:extracttheta}.
+\end{proof}
+
+\begin{lemma}[A matrix bound]\label{lem:matrix}
+In the setting of Lemma~\ref{lem:extract}, suppose that
+$-ER_i=d_i>0$ and $m_i d_i\ge1$ for all $i$. If the support of
+$E$ is connected and has at least two prime components, then $Q<1$.
+If $E=mR$ has one prime component, then $Q=1/(md)$ where $d=-ER$.
+\end{lemma}
+\begin{proof}
+Let $D=\operatorname{diag}(m_i)$, $u=Dv$, $A_0=DBD$. We have
+$Bm=d$, so $A_0$ has the decomposition
+\[
+ A_0=\operatorname{diag}(m_id_i)+L,
+\]
+where $L$ is the graph Laplacian with weights $m_im_j R_iR_j$.
+Its graph is connected because actual intersections contribute
+positive rational intersections. Thus $A_0\succeq I$ and
+$u_i\ge0$, $\sum u_i=1$. Every diagonal entry of $A_0^{-1}$ is
+strictly below one. Indeed $I-A_0^{-1}\succeq0$, so equality at $i$
+would imply $A_0e_i=e_i$, impossible at a vertex of positive valency.
+Convexity of the quadratic form on the simplex gives
+$Q=u^tA_0^{-1}u\le\sum_i u_i (A_0^{-1})_{ii}<1$. The one-component
+formula follows directly from $Bm=d$ and $mv=1$.
+\end{proof}
+
+\subsection{Double points of a quartic}
+We next show directly that all relevant double points admit the
+extraction just studied. This avoids a classification of non-simple
+quartic singularities.
+
+\begin{lemma}\label{lem:order}
+An isolated quadratic-rank-one double point of an integral normal
+quartic has an analytic equation $x^2+g(y,z)=0$ with
+$3\le\ord_0g\le5$.
+\end{lemma}
+\begin{proof}
+In affine linear coordinates with quadratic term $x^2$, its
+polynomial equation has the form
+\[
+ F=x^2 U(x,y,z)+x(B_2+B_3)+C_3+C_4,
+\]
+where $U(0)=1$ and subscripts indicate homogeneous degrees in $(y,z)$.
+The parameterized holomorphic Morse lemma splits off a square, with
+critical value $g=F(x_*(y,z),y,z)$ where $F_x(x_*,y,z)=0$.
+Here $x_*=-B_2/2+O(3)$. If $\ord g\ge6$, comparison in degrees
+three and four gives $C_3=0$, $C_4=B_2^2/4$. If $L$ is the degree-one
+part of $U(0,y,z)$, the degree-five term is
+\[
+ B_2(-B_3/2+B_2L/4).
+\]
+Indeed, after substituting $x_*=-B_2/2+T_3+O(4)$, the terms linear in $T_3$ from $x_*^2+x_*B_2$ cancel. If $B_2=0$,
+the polynomial $F$ is divisible by $x$, contradicting integrality.
+Otherwise vanishing of the displayed term gives $B_3=B_2L/2$.
+Choose a root $[a:b]$ of the nonzero binary quadratic $B_2$.
+On the line $(x,y,z)=(0,at,bt)$ both $B_2,B_3$ vanish. The equations
+for $C_3,C_4$ show $F$ and all three of its partial derivatives
+vanish on that line. This contradicts the normality of $S$.
+\end{proof}
+
+\begin{proposition}\label{prop:double}
+At an isolated double point of an integral normal quartic with
+$p_g=1$, a smooth marked curve with a Cartier multiple satisfies
+$\Theta_O>1$. If the point is off the curve, $\nu_O\ge6$.
+\end{proposition}
+\begin{proof}
+By the splitting lemma, an isolated germ of quadratic rank at least
+two is of type $A$ and has $p_g=0$. Thus the rank is one. Use Lemma~\ref{lem:order} and the equation $x^2+g(y,z)=0$.
+
+First suppose $\ord g=3$. If the cubic initial form is not a cube,
+it has a simple linear factor. The corresponding simple tangent
+direction gives a smooth analytic branch, as is seen by blowing up
+the origin in the $(y,z)$-plane. Taking that branch to be $t=0$ gives
+$g=t\,u(y,t)$, where the coefficient of $y^2$ in $u$ is nonzero.
+Splitting off this square with parameter $t$ gives $g=t(y^2+a(t))$.
+Isolatedness forces $a(t)\ne0$. Absorbing a unit yields a $D$-type
+germ, contrary to $p_g=1$. In the remaining case, Weierstrass
+preparation and translation in $y$, with multiplication by a unit
+absorbed in $x$, give
+\[
+ x^2+y^3+a(z)y+b(z)=0,
+ \qquad \ord a\ge3,\quad \ord b\ge4.
+\]
+If $\ord b=4$, the weighted principal part $x^2+y^3+b_4z^4$
+is of type $E_6$ for weights $(6,4,3)$.
+If $\ord b\ge5$ and $\ord a=3$, use weights $(9,6,4)$ and the
+principal part $x^2+y^3+a_3yz^3$ of type $E_7$. If $\ord a\ge4$
+and $\ord b=5$, use weights $(15,10,6)$ and the $E_8$ principal
+part. In each case all omitted terms have
+higher weight. To justify the analytic type, let $f_0$ denote the
+indicated principal part. Its Jacobian algebra is a graded complete
+intersection with top weight $3\deg_w f_0-2\sum w_i$, respectively
+$10,16,28$, strictly below $\deg_w f_0$. Thus each higher term can
+be removed in increasing weight by a coordinate change whose
+correction in each variable has higher weight than that variable.
+Indeed the term is a sum of weighted homogeneous multiples of the
+partials of $f_0$, so one subtracts their coefficients from the
+coordinates. This achieves arbitrary finite order, which suffices
+by finite determinacy for the isolated simple germs \cite{Arnold1976}.
+Thus $p_g=1$ leaves
+$\ord a\ge4$, $\ord b\ge6$, including identically zero coefficients.
+
+Take the $(3,2,1)$-weighted blowup. Its exceptional scheme is the
+Weierstrass curve
+\[
+ E=(X^2+Y^3+a_4YZ^4+b_6Z^6=0)\subset\mathbb P(3,2,1).
+\]
+It avoids the two quotient points of the weighted projective plane
+and is integral, since a cubic polynomial in $Y$ cannot be a square.
+Adjunction on the smooth locus gives $\omega_E\simeq\OO_E$.
+Thus $h^1(\OO_E)=1$ and $\chi(E)\ge0$. For the latter inequality,
+an integral curve of arithmetic genus one is either smooth elliptic
+or rational with total delta invariant one, so normalization
+identifies at most two points. The strict transform is smooth at each smooth
+point of $E$ and has at most isolated singularities elsewhere. Thus
+it is normal and Gorenstein near $E$. The weights give
+$E^2=-6/(3\cdot2\cdot1)=-1$ and $K_{S'}=\sigma^*K_S-E$.
+Indeed the exceptional normal sheaf is $\OO_E(-1)$, of degree $-1$
+as the divisor $Z=0$ is a single reduced point on $E$. The pullback of the
+ambient volume form has order $3+2+1-1$ along the exceptional divisor,
+and the defining equation has order six. Adjunction gives the stated
+discrepancy. The ambient weighted blowup is smooth along $E$ in this
+case and in the next.
+
+A smooth marked curve has $\ord z=1$, $\ord y\ge2$, $\ord x\ge3$.
+First $\ord x=1$ would make $x^2$ the unique lowest term, and then
+$\ord y=1$ would do the same for $y^3$. Thus $z$ is a parameter
+and the equation gives $\ord x\ge3$. The lift in the $z$-chart
+is smooth with $EC'=1$. In that chart $x=t^3X$, $y=t^2Y$, $z=t$,
+$F=t^6\Phi$. Along $C'$ we have
+\[
+ F_x=t^3\Phi_X,\quad F_y=t^4\Phi_Y,\quad
+ F_z=t^5(-3X\Phi_X-2Y\Phi_Y+t\Phi_t).
+\]
+In computing $r'$ the derivative $\Phi_t$ can be omitted, since
+$\Phi_t=-X'(t)\Phi_X-Y'(t)\Phi_Y$ along the lifted curve. In
+particular $r\ge r'+3$. The matrix bound gives $Q=1$,
+so \eqref{eq:extracttheta} implies $\Theta_O\ge2+\chi(E)\ge2$.
+If the point is off the curve, \eqref{eq:extractnu} gives $\nu\ge8$.
+
+Now suppose $\ord g$ is four or five. Take the $(2,1,1)$-weighted
+blowup. Its exceptional scheme is
+\[
+ E=(X^2+g_4(Y,Z)=0)\subset\mathbb P(2,1,1),
+\]
+where $g_4=0$ is allowed in order five. The projection to $[Y:Z]$
+is finite flat of degree two with algebra
+$\OO_{\PP^1}\oplus\OO_{\PP^1}(-2)$, so $h^1(\OO_E)=1$, also in
+the nonreduced case. It avoids the ambient quotient point. The
+normal sheaf and residue formulas give $E^2=-2$ and
+$K_{S'}=\sigma^*K_S-E$. In order four $E$ is reduced and the
+strict transform is smooth off its finitely many curve singularities
+on $E$. In order five, the weight-one chart equation is
+$X^2+t g_5(Y,1)+O(t^2)$. On the support $X=t=0$ it can be singular
+only at a root of the nonzero binary quintic $g_5$. The other
+weight-one chart treats the point at infinity. Thus $S'$ is again
+normal Gorenstein. Lemma~\ref{lem:extract} applies.
+
+A smooth curve has $\ord x\ge2$ and at least one of $y,z$ is a
+parameter. In the chart using that parameter $t$, the lifted curve
+is smooth and $EC'=1$. With $x=t^2X,y=tY,z=t,F=t^4\Phi$ the chain
+rule gives $F_x=t^2\Phi_X$, $F_y=t^3\Phi_Y$ and
+$F_z=t^3(-2X\Phi_X-Y\Phi_Y+t\Phi_t)$ along the curve.
+Thus $r\ge r'+2$. If $E$ is integral, $Q=1/2$ and
+$\chi(E)\ge0$. Hence $\Theta_O\ge2+\chi(E)$.
+If $g_4=0$, $E=2R$ with $R\simeq\PP^1$, $-ER=1$, so $Q=1/2$ and
+$\chi(E_{\rm red})=2$ give $\Theta_O\ge4$. If $E$ is reduced and
+reducible, $g_4$ is a square up to scalar and $E=R_1+R_2$ consists
+of two copies of $\PP^1$, meeting at one or two distinct points.
+Here $-ER_i=1$ and Lemma~\ref{lem:matrix} gives $Q<1$. As
+$\chi(E)\ge2$, \eqref{eq:extracttheta} gives
+$\Theta_O\ge5+\chi(E)-6Q>1$. The marked residual terms are
+nonnegative by Lemma~\ref{lem:ade} in every case. If the point is
+off the curve, \eqref{eq:extractnu} gives $\nu\ge7$.
+\end{proof}
+
+\subsection{Triple points}
+\begin{proposition}\label{prop:triple}
+At a triple point of an integral normal quartic with $p_g=1$,
+a smooth marked curve with a Cartier multiple satisfies $\Theta_O>1$.
+If the point is off the curve, $\nu_O\ge6$.
+\end{proposition}
+\begin{proof}
+At a triple point the affine equation is $F=f_3+f_4$ with
+homogeneous terms of the indicated degrees. Their homogenization
+$x_0 f_3+f_4$ is irreducible, so $f_3,f_4$ have no common prime
+factor. The ordinary blowup has Cartier exceptional cubic
+$E=(f_3=0)\subset\PP^2$ with its scheme multiplicities,
+$E^2=-3$ and $K_{S'}=\sigma^*K_S-E$. It has $h^1(\OO_E)=1$ by
+the plane cubic exact sequence. In each chart the equation is
+$f_3(X,Y)+t f_4(X,Y)=0$. A singular point on $E$ must be a common
+zero of $f_3,f_4$, of which there are finitely many. The strict
+transform is a hypersurface regular in codimension one and hence
+normal and Gorenstein. Apply Lemma~\ref{lem:extract}.
+
+For a smooth marked curve choose a linear parameter $t$ along it.
+The ordinary blowup lifts it smoothly, with $EC'=1$. The gradient
+chain rule, using $F=t^3\Phi$, gives $r\ge r'+2$. Write
+$E=\sum m_iR_i$, $d_i=\deg R_i$. Then $-ER_i=d_i$ and
+$\sum m_id_i=3$. Equation \eqref{eq:extracttheta} gives
+\[
+ \Theta_O\ge\Theta'+4+\chi(E_{\rm red})-6Q
+                    +\sum_{P\ne P_C}\mu_P.
+\]
+For one prime component $Q=1/3$ and $\chi(E_{\rm red})\ge0$,
+so $\Theta_O\ge2$. For several prime components $Q<1$ by
+Lemma~\ref{lem:matrix}. The reduced support of a plane cubic
+with several components is a line and a conic, three distinct
+lines, or two distinct lines with one doubled. Its Euler
+characteristic is at least three except for a line meeting a
+smooth conic transversely in two points. Consequently $\Theta_O>1$
+whenever the Euler characteristic is at least three.
+
+In the transverse line--conic case, if at least one crossing is
+smooth on $S'$, their rational intersection $w$ is at least one.
+Here
+\[
+ B=\begin{pmatrix}1+w&-w\\-w&2+w\end{pmatrix},\qquad
+ Q\le\frac{2+w}{2+3w}\le\frac35,
+\]
+by convexity on $v_1+v_2=1$. Thus $\Theta_O$ is at least $12/5$.
+If both crossings are singular, at least one is a residual ADE
+point off the lifted curve, contributing at least one to the last
+sum. Since $\chi(E)=2$ and $Q<1$, the bound on $\Theta_O$ is again strictly
+above one. This exhausts the reducible plane cubics, including
+nonreduced ones. If the point is off the curve,
+\eqref{eq:extractnu} gives $\nu_O\ge6$.
+\end{proof}
+
+\subsection{The global normal case}
+\begin{proposition}[Exclusion of irrational ruled resolutions]
+\label{prop:normal_ruled}
+Let $S$ be an integral normal quartic and $M$ its minimal resolution.
+Write $H$ for the pullback of the hyperplane class. Suppose that $S$
+contains a smooth rational curve $C$ of degree at least four.
+Then $M$ is either a K3 surface or a rational surface.
+More precisely, every rational curve on a normal quartic whose resolution
+is elliptic ruled has degree at most three, and every rational curve on a
+normal quartic cone over a smooth plane quartic is a ruling line.
+\end{proposition}
+
+\begin{proof}
+By \cite[Introduction, p.~941]{IshiiNakayama2004}, the alternatives to
+the K3 and rational cases are an elliptic ruled surface and the
+resolution of a cone over a smooth plane quartic.
+
+In the elliptic ruled case, the Main Theorem and Theorem~1.7 of
+\cite{IshiiNakayama2004} give a birational morphism $\rho:M\to X$
+to a $\PP^1$-bundle $p:X\to B$ over a smooth elliptic curve.
+Write $A_1=\rho_*H$, so that $(H,A_1)$ corresponds to their $(D,B)$.
+For a general fibre $f$ of $p$, its inverse image $F$ on $M$ satisfies
+\[
+                  H\cdot F=A_1\cdot f\in\{2,3\}.
+\]
+Indeed the separation morphism is an isomorphism over $f$, and
+$(K_X+A_1)\cdot f\ge0$ while $(2K_X+A_1)\cdot f<0$ in types C1 and C2
+of \cite[\S3.3, p.~962]{IshiiNakayama2004}. The two values follow
+from $K_X\cdot f=-2$.
+
+The normalization of a rational curve has constant image in $B$
+by Riemann--Hurwitz. Consequently its strict transform
+$\widetilde C$ is an irreducible component of a fibre $F_b$ of
+$p\circ\rho$.  Since $H$ is nef and $F_b$ is an effective divisor
+containing $\widetilde C$ with positive multiplicity,
+\[
+        \deg C=H\cdot\widetilde C\le H\cdot F_b=H\cdot F\le3.
+\]
+
+In the cone case, \cite[Proposition~3.1 and its proof, p.~957]{IshiiNakayama2004}
+give a $\mathbb P^1$-bundle over the smooth plane quartic and explicitly
+give $H\cdot F=1$.  Riemann--Hurwitz again makes every rational curve
+vertical.  The fibres of this bundle are irreducible, and their images
+are the ruling lines.  This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normal_quartic}]
+Proposition~\ref{prop:normal_ruled} reduces the resolution to a K3
+or rational surface. In the former case $S$ has only rational double
+points, and Jaffe's Theorem~11.11 \cite{Jaffe} gives linear normality,
+contradicting $h^0(C,\OO_C(1))=5$. In the rational case Leray gives
+\[
+ \sum_{p\in\Sing S}p_g(S,p)=\chi(\OO_S)-\chi(\OO_M)=2-1=1.
+\]
+Thus there is a unique point $O$ of geometric genus one, with all
+other singularities Du Val. The only possible multiplicities at $O$
+are two, three, or four. Multiplicity four would make the quartic a
+cone, excluded by Proposition~\ref{prop:normal_ruled}. Propositions
+\ref{prop:double} and \ref{prop:triple} give $\Theta_O>1$ when
+$O\in C$, and $\Theta_O=\nu_O\ge6$ otherwise. All other terms are
+nonnegative by Lemma~\ref{lem:ade}. This contradicts the global
+upper bound one in Lemma~\ref{lem:budgets}.
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+If $S$ is an integral normal quartic containing a smooth rational
+quartic $C$, then $[C]-[H_S]$ has infinite order in $\operatorname{Cl}(S)$,
+where $H_S$ denotes the hyperplane class.
+\end{corollary}
+\begin{proof}
+If $mC\sim mH_S$ for some positive integer $m$, the effective Cartier
+divisor $mC$ is the divisor of a section of $\OO_S(m)$. The restriction
+map from degree-$m$ forms is surjective by the hypersurface exact
+sequence. A lift gives a companion, contradicting
+Theorem~\ref{thm:normal_quartic}.
+\end{proof}
+
+\begin{corollary}\label{cor:quartic_pencil}
+No smooth rational quartic is the reduced intersection of two
+quartic surfaces.
+\end{corollary}
+\begin{proof}
+Suppose two quartics cut out $C$ set-theoretically. Their pencil has
+base support $C$. Each nonzero member, with any independent member,
+again cuts out $C$. Lemma~\ref{lem:carrier} makes every such member
+integral and generically regular along $C$. A general member is
+smooth away from the base support by Bertini in characteristic zero.
+Its singular locus on $C$ is finite. Thus the general member is
+normal by Serre's criterion, contradicting
+Theorem~\ref{thm:normal_quartic}.
+\end{proof}
+
+\begin{corollary}\label{cor:linear_normality}
+Every smooth integral curve that is cut out set-theoretically on a
+normal quartic surface by a hypersurface is linearly normal.
+\end{corollary}
+\begin{proof}
+For degree exceeding four this is Jaffe's Theorem~11.8 \cite{Jaffe}.
+A smooth plane curve is linearly normal in $\PP^3$. For a nondegenerate
+curve of degree at most four, Riemann--Roch and Clifford's inequality
+show that its genus is zero or one. In genus one the degree is four
+and the curve is linearly normal. In genus zero the twisted cubic is
+linearly normal, while a rational quartic is excluded by the theorem.
+\end{proof}
+
+\section{Normalization and descent}\label{sec:normalization}
+
+Suppose now that $S$ is an integral nonnormal quartic carrier of a
+smooth rational quartic $C$. Let $G$ be a companion of degree $b$,
+write $\nu:T\to S$ for the normalization, and put
+$H=\nu^*\OO_S(1)$. Denote the proper transform of $C$ by $C'$.
+A general plane cuts out an integral curve of arithmetic genus three
+on $S$. By Serre's criterion the singular locus of $S$ contains a
+curve, so the plane section is singular. Its inverse image on $T$
+avoids the finite singular locus of $T$ and is smooth by Bertini.
+It maps finitely and birationally to the plane section and hence is
+its normalization. The genus of this smooth curve, called the
+\emph{sectional genus}, is therefore zero, one or two.
+
+\begin{lemma}\label{lem:unique_lift}
+With the preceding notation,
+\[
+ \nu^{-1}(C)_{\rm red}=C'\simeq C,\qquad
+ \operatorname{div}_T(\nu^*G)=bC',\qquad bC'\sim bH .
+\]
+In particular every point of $C$ has precisely one inverse image on $T$.
+\end{lemma}
+\begin{proof}
+Each component of the zero scheme of $\nu^*G$ has dimension one
+and maps onto $C$ by finiteness. Lemma~\ref{lem:carrier} shows that
+$\nu$ is an isomorphism at the generic point of $C$, so there is
+just one component. Its reduction maps finitely and birationally
+to the smooth curve $C$, hence isomorphically. Intersecting the
+divisor with $H$ gives the asserted coefficient since $H^2=HC'=4$.
+\end{proof}
+
+We will encounter a section $h$ on $T$ whose $b$th power comes
+from $S$. In order to lower the degree of the companion, we need to
+descend a smaller power of $h$. A priori this involves congruences
+on the full conductor scheme, which may be nonreduced. The following
+test only involves the residue fields of the branches.
+
+\begin{lemma}[Descent of a power]\label{lem:descent}
+Let $A$ be the local ring of an integral complex surface at a
+codimension-one point, with residue field $K$ and finite semilocal
+normalization $\overline A$. Suppose that $h\in\overline A^\times$
+and $h^b\in A^\times$ for some $b>0$. Let $e>0$ be an integer. If the residues of $h^e$ in
+all residue fields of $\overline A$ are the images of the same
+element of $K^\times$, then $h^e\in A^\times$.
+\end{lemma}
+\begin{proof}
+We may assume $A\ne\overline A$. The conductor $I=(A:\overline A)$
+is nonzero, so $A/I$ and $\overline A/I$ are Artinian. Lift the
+common residue to $a\in A^\times$ and set $v=h^e/a$. In
+$\overline A/I$ the element $v-1$ belongs to the nilradical.
+Choose $N$ with $(v-1)^N=0$ in this quotient. The identity
+\[
+              v=\sum_{j=0}^{N-1}\binom{1/b}{j}(v^b-1)^j
+              \qquad\text{in }\overline A/I
+\]
+follows by composing the formal power series at $1$ in characteristic
+zero. Since $v^b\in A^\times$, the right side comes from $A/I$.
+As $I\subset A$, this implies $v\in A$, and its residue is one.
+\end{proof}
+
+We apply this test to a section $h$ of $H$ in local frames pulled
+back from $S$. Changing the frame multiplies all the residues by a
+common scalar in $K^\times$. The two surfaces have the same function
+field, so a section $h^e$ regular downstairs in codimension one
+extends to a global section of $\OO_S(e)$ by the $S_2$ property of
+the hypersurface. The restriction map in
+\[
+ H^0(\PP^3,\OO(e))\longrightarrow H^0(S,\OO_S(e))
+ \longrightarrow H^1(\PP^3,\OO(e-4))=0
+\]
+lifts this section to an ambient form. When $e>0$ and the zero set
+upstairs is $C'$, the form is a companion by surjectivity of $\nu$.
+
+\subsection{The least companion degree on a fixed surface}
+
+We record a degree formula that separates the global divisor class
+from the local descent conditions. Here we allow different degrees
+for the curve and the surface. This is a formulation in terms of
+sections of the conductor obstruction in the divisor class approach
+of \cite{HPDiv}.
+
+Let $S\subset\PP^3_{\CC}$ be an integral surface of degree $s$,
+and let $C\subset S$ be a smooth integral curve of degree $d$
+meeting the smooth locus of $S$. Keep the notation $\nu,T,C',H$
+for the normalization, the strict transform and the pullback of
+a hyperplane. Put
+\[
+ e=\gcd(s,d),\qquad s_0=s/e,\qquad d_0=d/e,\qquad
+ \xi=s_0[C']-d_0[H]\in\operatorname{Cl}(T).
+\]
+At the generic point of each irreducible curve $B$ in the
+nonnormal locus of $S$, write $A_B=\OO_{S,\eta_B}$ and let
+$\overline A_B$ denote its normalization. Put
+\[
+ U_B=\overline A_B^\times/A_B^\times.
+\]
+This quotient can also be computed modulo the conductor $I_B$,
+since $I_B$ is contained in the Jacobson radicals of both rings
+and the two reduction maps on units have the same kernel $1+I_B$.
+
+\begin{proposition}\label{prop:descent-order}
+If $\xi$ has infinite order, there is no companion. Otherwise let
+$m$ be its order and choose
+\[
+ h\in H^0(T,\OO_T(md_0H)),\qquad
+ \operatorname{div}_T(h)=ms_0C'.
+\]
+In a local frame pulled back from $S$, let $\ell_B$ be the order
+of the class of $h$ in $U_B$. A companion exists if and only if
+every $\ell_B$ is finite. In that case its possible degrees are the
+positive multiples of
+\begin{equation}\label{eq:min-degree}
+                     md_0\operatorname{lcm}_{B}\ell_B ,
+\end{equation}
+where the empty least common multiple is one. Each finite $\ell_B$
+is the least common multiple of the orders of the pairwise ratios
+of the geometric residues of $h$ over $B$.
+\end{proposition}
+
+\begin{proof}
+If $G$ is a companion of degree $b$, its pullback has divisor $aC'$
+by the argument of Lemma~\ref{lem:unique_lift}. Intersecting with
+$H$ gives $ad=bs$, so $(a,b)=j(s_0,d_0)$ for some positive integer
+$j$. In particular $j\xi=0$. Conversely, if $m\xi=0$, the effective
+Weil divisor $ms_0C'$ is linearly equivalent to the Cartier divisor
+$md_0H$, hence is the divisor of such a section $h$. This section is
+unique up to scalar since $T$ is normal and projective. At $\eta_B$
+it is a unit in a pulled-back local frame since $C\ne B$. Neither
+a change of frame nor a change of scalar alters its class in $U_B$.
+
+Necessarily $j=mu$ and $\nu^*G$ is proportional to $h^u$. At a
+codimension-one point outside the nonnormal locus the normalization
+is an isomorphism. At $\eta_B$ the section $h^u$ descends exactly
+when its unit class is trivial. Indeed an element of $A_B$ which is
+a unit in $\overline A_B$ is already a unit in $A_B$. The $S_2$
+extension and lifting argument above now gives a companion precisely
+for the positive exponents $u$ killing all the classes. Its zero set
+is $C$ because $\nu$ is surjective and $\nu(C')=C$.
+This proves \eqref{eq:min-degree}.
+
+For the last assertion put $K=\CC(B)$. Take the residues in each of
+the residue fields of $\overline A_B$ and apply all their embeddings
+into a fixed algebraic closure of $K$. If $\ell_B$ is finite, the
+$\ell_B$th powers of the resulting values agree. Conversely, if
+their $v$th powers agree, the common value is fixed by the absolute
+Galois group of $K$, hence belongs to $K^\times$. Apply
+Lemma~\ref{lem:descent} with $b=\ell_B$ to see that $\ell_B\mid v$.
+\end{proof}
+
+\begin{remark}
+The finiteness hypothesis in the residue assertion is essential.
+For the cusp $A=K[[z^2,z^3]]\subset K[[z]]$ in characteristic zero,
+the unit $1+z$ has residue one on the unique branch. Its $v$th
+power has linear coefficient $v$ and belongs to $A$ for no positive
+$v$. In the applications below a hypothetical companion supplies
+the required power before we compare residues.
+\end{remark}
+
+\section{Plane sections of geometric genus zero}\label{nm:sec:genuszero}
+
+\begin{theorem}\label{nm:thm:genuszero-quartic}
+An integral quartic surface of sectional genus zero cannot be a
+carrier of a smooth rational quartic.
+\end{theorem}
+
+\begin{proof}
+Suppose there is a companion $G$. We use the notation of
+Section~\ref{sec:normalization}. In particular $bC'\sim bH$,
+and each point of $C$ has a unique lift.
+
+\smallskip\noindent
+\emph{The complete hyperplane system.}
+The pencil of planes through a general line has four transverse
+base points in the smooth locus of $S$. After resolving $T$ and
+blowing up the base points we get a fibration over $\PP^1$ with
+smooth rational general fibre. Each exceptional curve of the four
+blowups is a section. Thus the generic fibre is a projective line
+over the function field of the base, and the resolution is rational.
+Leray gives $H^1(T,\OO_T)=0$. A general plane pulls back to a
+smooth rational curve of $H$-degree four, so restriction to this
+curve gives $h^0(T,H)=1+5=6$.
+
+The complete system $|H|$ is base point free and defines a finite
+morphism since $H$ is ample. The subsystem defining $\nu$ shows that
+the morphism is birational. Its image has degree four and codimension
+three in $\PP^5$. By the Del Pezzo--Bertini classification
+\cite[Theorem~0.1]{EGHP}, the image is a Veronese surface, one of
+the smooth scrolls $S(1,3)$ and $S(2,2)$, or the cone $S(0,4)$.
+These surfaces are normal, so the morphism is an isomorphism.
+The map $\nu$ is given by linear projection with centre disjoint
+from $T$.
+
+If $T$ is a cone, then $S$ is a cone over an integral plane quartic.
+Let $v$ be its vertex. Projection from $v$ maps $C$ onto the plane
+quartic. If $v\in C$, the planes through $v$ have a single simple
+base point on $C$ by smooth embeddedness. The remaining degree
+three cannot be a multiple of four. Hence $v\notin C$ and the map
+to the plane quartic is birational by degrees. Take $v=[0:0:0:1]$.
+Since $G(v)\ne0$, we may write
+\[
+ G=x_3^b+A_1(x_0,x_1,x_2)x_3^{b-1}+\cdots + A_b(x_0,x_1,x_2).
+\]
+Over a general point of the base this polynomial in $x_3$ has just
+one root, the point of $C$ on the ruling. The root is $-A_1/b$,
+forcing $C$ to lie in a plane.
+
+\smallskip\noindent
+\emph{The possible residue fields.}
+In all remaining cases $T$ is smooth and rational with torsion-free
+Picard group. Thus $C'\sim H$. Choose a section $h$ cutting out $C'$
+and scale it so that $h^b=\nu^*G$. We shall descend either $h^2$
+or $h^3$. Both conclusions are impossible. A quadratic companion
+is ruled out by the bidegree $(1,3)$ on the unique smooth quadric,
+and a cubic companion by Craighero and Gattazzo \cite{CG89}.
+
+For each irreducible curve $B$ in the nonnormal locus, let $D_i$
+be the prime divisors of $T$ over $B$. Set
+\[
+  K=\CC(B),\qquad L_i=\CC(D_i),\qquad
+  d_i=[L_i:K],\qquad m_B=\sum_i d_i .
+\]
+In a local frame at the generic point of $B$, the section $h$ is
+a unit since no $D_i$ is $C'$. We seek a single exponent valid for
+all $B$ in Lemma~\ref{lem:descent}.
+
+At each of the $\deg B$ points cut on $B$ by a general plane,
+the plane section has $m_B$ branches. Indeed the residue extensions
+are separable and the distinct geometric preimages belong to the
+smooth normalization of the plane section. For reduced local branches $\Gamma_i$ the delta invariant is
+\[
+        \sum_i\delta(\Gamma_i)
+         +\sum_{i<j}I(\Gamma_i,\Gamma_j),
+\]
+as follows by separating off one branch at a time in the local
+normalization sequence. Each local intersection number is at least
+one. The arithmetic genus of the plane quartic is three and its
+normalization is rational, so
+\[
+                   \sum_B(\deg B)\binom{m_B}{2}\le 3 .
+\]
+Thus $m_B\le3$. If $m_B=3$, then $B$ is a line and all other
+curves have $m_B=1$.
+
+If there is just one prime over $B$, the residue $z$ of $h$ has
+$z^b\in K^\times$. Its conjugates over $K$ differ from $z$ by
+roots of unity in $K$. Taking the norm from $L_1$ shows that
+$z^{d_1}\in K$. Hence exponent two works at all such curves with
+$d_1\le2$. A single prime of degree three allows exponent three,
+and all other curves then allow exponent one. We call $B$ split
+when at least two distinct primes lie over it.
+
+\smallskip\noindent
+\emph{The Veronese surface.}
+Here $T=\PP^2$, $H=\OO(2)$, and $2\deg D_i=d_i\deg B$ by
+the projection formula. If $m_B=3$, then $\deg B=1$ would force
+every $d_i$ to be even. In the split case $m_B=2$ we must have
+$\deg B=2$ and both components are lines mapping isomorphically
+to the conic $B$. By uniqueness of lifts, each point of $C'\cap D_1$
+lies on $D_2$ and conversely. Hence both lines are tangent to the
+smooth conic $C'$ at their common point, which is impossible.
+
+\smallskip\noindent
+\emph{The scrolls.}
+Let $\pi:T\to\PP^1$ be the ruling. Each fibre $f_t$ maps
+isomorphically to a line $\ell_t\subset S$ since $Hf_t=1$.
+The map to the Grassmannian of lines has Pl\"ucker degree four.
+Indeed, on $S(j,4-j)$ for $j=1,2$, the projected coordinates give
+a quotient
+\[
+  \OO_{\PP^1}^{\oplus4}\longrightarrow \pi_*\OO_T(H)
+      \simeq\OO_{\PP^1}(j)\oplus\OO_{\PP^1}(4-j).
+\]
+Surjectivity follows on each fibre since the coordinates give an
+embedding of that fibre as a line. The determinant is the pullback
+of the Pl\"ucker line bundle. The curve $C'\sim H$ meets each fibre
+once, so is a section. Write $C(t)$ for its image on $\ell_t$.
+Below we evaluate $h$ on vectors representing points of $\ell_t$,
+using the linear form on the vector space of this line determined
+by $h|_{f_t}$ and the isomorphism $f_t\simeq\ell_t$.
+
+For a split $B$ each $D_i$ has $H$-degree $d_i\deg B\le3$. Every
+horizontal $D_i$ is therefore a section. In fact, write $E_0$ for
+a minimal section and $f$ for a fibre. On $S(2,2)$ one has
+$E_0^2=0$ and $H=E_0+2f$, so a horizontal curve of ruling degree
+$k$ has degree at least $2k$. Those of degree two form a pencil
+of disjoint sections. On $S(1,3)$ we have $E_0^2=-2$ and
+$H=E_0+3f$. Intersecting with $E_0$ gives degree at least $3k$
+for every horizontal curve other than $E_0$. Thus $E_0$ is the
+only line section and there are no conic sections on this scroll.
+
+Two vertical components over $B$ would be disjoint fibres mapping
+to the same line. A point of $B\cap V(G)$ exists since $b>0$
+and would belong to $C$ with two lifts. This excludes two vertical
+components. For $m_B=3$, a split into three primes would now
+require at least two line sections. A split into two horizontal
+primes would require a line section and a conic section. Both
+possibilities have been excluded.
+
+\smallskip\noindent
+\emph{Two horizontal sections.}
+Here $m_B=2$. Both sections have degree $\deg B$ and map
+birationally to $B$. There cannot be two line sections, and two
+disjoint conic sections would give two lifts of a point of $B\cap C$.
+For degree three, $B$ cannot be planar, since the plane equation
+upstairs would have to contain both cubics in a divisor of degree
+four. Thus $B$ is a twisted cubic and both maps to $B$ are
+isomorphisms.
+
+Parametrize $B$ by the first section using a vector $P(t)$ of
+binary cubics. Then $\ell_t$ for general $t$ is spanned by
+$P(t)$ and $P(\phi(t))$ for a projective automorphism $\phi$ of
+$\PP^1$. It is not the identity since $\nu$ embeds each fibre.
+The restrictions of $h$, regarded on the same cubic $B$, differ
+by a constant $b$th root of unity $\zeta$ because their $b$th
+powers agree. Evaluating on the two vectors gives $l(t)$ and
+$\zeta l(\phi(t))$ for a binary cubic $l$, using a fixed linear
+representative of $\phi$. Each zero of $l$ is fixed by $\phi$,
+since otherwise the corresponding point of $C$ would lift to
+different ruling fibres. Thus $\phi$ preserves the zero divisor,
+including multiplicities, and $l\circ\phi=c l$ for $c\ne0$.
+The zero of the fibrewise linear form $h$ on the general ruling
+is represented by
+\[
+       \zeta l(\phi(t))P(t)-l(t)P(\phi(t)).
+\]
+Cancelling $l(t)$ leaves forms of degree three, which cannot
+parametrize the quartic $C$.
+
+\smallskip\noindent
+\emph{One fibre and one section.}
+The remaining split case consists of a fibre $f_{t_0}$ above a
+line $B=\ell_{t_0}$ and a section $D_1$ mapping to $B$ with
+degree $\alpha=1$ or $2$. Denote this map by $t\mapsto P(t)$.
+Every point of $C\cap B$ lifts to $f_{t_0}$, so $C\cap B$ consists
+of $p_0=C(t_0)$ and $P^{-1}(p_0)=\{t_0\}$. If $\alpha=2$,
+the map $P$ ramifies there. Since $C'D_1=HD_1=2$ and the entire
+intersection is supported at the lift of $p_0$, the two sections
+are tangent. At the common point $d\nu$ therefore kills the tangent to $C'$,
+since it kills the tangent to $D_1$. This contradicts the embedding
+of $C'$. Hence $\alpha=1$ and $P$ is an isomorphism.
+
+The plane spanned by $B$ and $\ell_t$ defines a morphism $\psi$
+from the parameter line to the pencil of planes through $B$,
+after extension at $t_0$. Its degree $\beta$ is positive since
+$S$ is nonplanar. In a splitting $\CC^4=V_B\oplus V'$ with
+$B=\PP(V_B)$, the four mixed Pl\"ucker coordinates in
+$V_B\otimes V'$ are proportional to the products of the coordinates
+of $P$ and $\psi$. Those products have degree $1+\beta$ and no
+base point. To see the proportionality, write a general ruling
+as the span of $P(t)$ and a vector $R_B(t)+R'(t)$ in the indicated
+splitting. Then $\psi(t)=[R'(t)]$ and the mixed part of the wedge is
+$P(t)\otimes R'(t)$. The mixed coordinates vanish together precisely
+at $t_0$, since no other fibre maps to $B$. Their common factor has
+degree $4-1-\beta>0$, so $\beta=1$ or $2$.
+
+If $\beta=1$, the mixed coordinates vanish twice at $t_0$.
+The $\bigwedge^2 V_B$ coordinate is nonzero there and the
+$\bigwedge^2 V'$ coordinate vanishes identically. The Grassmannian
+map thus has zero differential at $t_0$. Writing nearby lines as
+graphs of linear maps $V_B\to V'$ shows that $d\nu$ has rank
+at most one all along $f_{t_0}$. The map to $\PP^4$ obtained by
+adjoining $h$ to the four projected coordinates also has differential
+of rank at most one at a general point of the fibre. Indeed there
+$h\ne0$, so differentiating $h^b=\nu^*G$ in a common affine
+chart expresses $dh$ in terms of $d\nu$. By closedness the rank
+bound persists at the lift of $p_0$. Yet the tangent to $C'$
+maps nontrivially under $d\nu$ and is killed by $dh$, whereas
+the fibre tangent has $dh\ne0$ since $h$ cuts the section
+transversely. This gives rank two.
+
+\smallskip\noindent
+\emph{The double cover of the plane pencil.}
+For $\beta=2$ let $\sigma$ be the deck involution. The coplanar lines
+$\ell_t$ and $\ell_{\sigma(t)}$ are distinct for general $t$ by
+birationality. Their intersection defines two lifts depending
+rationally on $t$. The values of $h$ there, taken in a common
+ambient frame, are nonzero generically by uniqueness of lifts over
+$C$. Their ratio has $b$th power one, hence is constant, and
+$\sigma$ exchanges the values. The ratio is therefore a sign
+$\epsilon\in\{1,-1\}$.
+
+If $t_1=\sigma(t_0)\ne t_0$, the intersection tends to $P(t_1)$
+on the distinct limit lines $B$ and $\ell_{t_1}$. This point
+differs from $p_0$ since $P$ is an isomorphism. Its two lifts
+lie on the two components over $B$, with $h$ nonzero. The ratio
+of the restrictions of $h$ to these components viewed on $B$
+is constant since their $b$th powers agree. The limit therefore
+identifies this ratio with $\epsilon$, so the squares agree
+along $B$.
+
+Finally suppose $\psi$ ramifies at $t_0$. Choose coordinates with
+$t_0=\infty$, $\psi(t)=t^2$, $\sigma(t)=-t$ and $P(t)=(1,t,0,0)$.
+On the affine parameter line we have
+\[
+ \ell_t=\langle P(t),R(t)\rangle,\qquad R(t)=(0,p(t),1,t^2)
+\]
+for a polynomial $p$ of degree four. Indeed the mixed Pl\"ucker
+coordinates are $1,t,t^2,t^3$ up to order and a common scalar,
+since their homogeneous common factor vanishes only at infinity.
+Choose the second spanning vector with last two entries $(1,t^2)$
+and subtract a multiple of $P(t)$ to make its first entry zero.
+Its second entry is then the $\bigwedge^2 V_B$ coordinate of the
+wedge. This proves polynomiality, and the degree is exactly four
+since $\ell_\infty=B$.
+
+For finite $t$ the point $C(t)$ misses $B$, so its third coordinate
+in the degree-four parametrization never vanishes and is constant.
+After scaling we obtain
+\[
+                  C(t)=(u(t),tu(t)+p(t),1,t^2).
+\]
+Here $\deg u\le3$ and the second coordinate has degree four since
+$C(\infty)=p_0=(0,1,0,0)$. Immersion at infinity forces $\deg u=3$.
+Evaluation of $h$ on $P(t)$ gives a section of degree one with its
+only zero at infinity, hence a nonzero constant in this affine chart.
+Scale it to one. Since $C(t)=u(t)P(t)+R(t)$, the value of $h$ on
+$R(t)$ is $-u(t)$. Put $W(t)=(p(t)-p(-t))/(2t)$, an even polynomial.
+The vectors $W(t)P(t)-R(t)$ and $W(t)P(-t)-R(-t)$ are equal and
+represent the intersection of the paired rulings. Consequently
+\[
+                    W(t)+u(t)=\epsilon\bigl(W(t)+u(-t)\bigr).
+\]
+The positive sign forces $u$ to be even, contradicting its degree.
+The negative sign forces $u_{\rm even}=-W$, so $tu(t)+p(t)$
+is even. The odd part of $u$ is $t(c_3t^2+c_1)$ with $c_3\ne0$.
+If $c_1\ne0$, the parametrization identifies two distinct opposite
+roots of this polynomial. If $c_1=0$, its differential vanishes
+at zero. Both conclusions contradict smooth embeddedness.
+
+Thus if any $m_B=3$ survives, there is only one prime over that
+line, and exponent three works there and at all other curves.
+Otherwise exponent two works simultaneously at every curve.
+Lemma~\ref{lem:descent} now gives the required contradiction.
+\end{proof}
+
+\section{Plane sections of geometric genus one}\label{nm:sec:genusone}
+
+\begin{theorem}\label{thm:genusone}
+An integral quartic surface of sectional genus one cannot be a
+carrier of a smooth rational quartic.
+\end{theorem}
+
+Suppose that $S$ is such a carrier of $C$ with companion $G$ of
+degree $b$. On the normalization $T$, Lemma~\ref{lem:unique_lift}
+gives $C'\simeq C$ and $bC'\sim bH$. We first show that the class
+of $C'-H$ has order two. This produces a double structure on $C'$
+whose tangent planes constrain the projection $T\to S$.
+
+\subsection{The anticanonical model}
+Let $\pi:M\to T$ be the minimal resolution. We also write $H$ for
+the pullback to $M$. It is nef with $H^2=4$ and $K_MH=-4$ by
+adjunction. All plurigenera vanish, so $M$ is rational or ruled.
+In the irrational ruled case a general smooth elliptic section of
+$H$ dominates the ruling base, which must therefore be elliptic.
+On a model obtained by blowing up a minimal elliptic ruled surface
+write
+\[
+ H=aC_1+cf-\sum_i m_iE_i,\qquad
+ K_M=-2C_1-ef+\sum_i E_i
+\]
+numerically, with $C_1^2=-e$, ruling fibre $f$ and total exceptional
+transforms $E_i$. Here $a>0$. At every blowup centre the multiplicity
+$m_i$ of the general section is at most $a$, by intersecting its
+image on the intermediate surface with the total ruling fibre
+through that centre. Thus
+\[
+ 4=H^2=a(-ae+2c)-\sum_i m_i^2
+   =4a+\sum_i m_i(a-m_i)
+\]
+forces $a=1$. The rational strict transform of $C'$ would be
+vertical of $H$-degree at most one, contradicting $HC'=4$.
+
+Thus $M$ is rational and Leray gives $H^1(T,\OO_T)=0$.
+For a smooth elliptic member $D\in|H|$ avoiding $\Sing T$ use
+\[
+ 0\longrightarrow\OO_T((m-1)H)\longrightarrow\OO_T(mH)
+ \longrightarrow\OO_D(mH)\longrightarrow0 .
+\]
+For $m\ge1$, the last sheaf has degree $4m$ and vanishing $H^1$.
+It follows that $H^2(T,(m-1)H)\simeq H^2(T,mH)$ and hence
+$H^2(T,\OO_T)=0$ by Serre vanishing. The same sequences give
+$h^0(T,H)=5$, $h^1(T,H)=0$ and $h^0(T,2H)=13$.
+
+The complete system $|H|$ defines a morphism to $\PP^4$.
+Projection onto the original subsystem gives the normalization
+map, so the morphism is finite and birational onto its image.
+The image is a nondegenerate quartic lying on at least two independent
+quadrics. Two such quadrics have no common component by nondegeneracy
+and irreducibility. Their complete intersection equals the image by
+degree and unmixedness. The system restricts to the complete degree-four
+series on $D$, embedding it as an elliptic normal quartic.
+Consequently a general hyperplane section of the image is smooth.
+Indeed it is Cohen--Macaulay and its reduced support already has
+degree four. Thus the image is regular in codimension one and hence
+normal, so we identify it with $T$. Adjunction gives $K_T=-H$.
+Since $\chi(\OO_T)=\chi(\OO_M)=1$, Leray gives
+$R^1\pi_*\OO_M=0$. The singularities are Gorenstein rational,
+hence Du Val, and $K_M=-H$.
+
+\subsection{The exceptional root lattice}
+We recall the lattice calculation for degree four
+\cite[Ch.~8]{DolgachevBook}. The Picard lattice of $M$ admits
+a plane basis $h_0,e_1,\ldots,e_5$ with form
+$\operatorname{diag}(1,-1,\ldots,-1)$ and
+$K_M=-3h_0+\sum e_i$. Indeed, if a minimal model is a Hirzebruch
+surface, replace its section by a translate $u$ by a multiple of
+the fibre $f$ so that $u^2=-1$ or $0$. In the first case take
+$u+f,u$ as the first two basis vectors. In the second, using
+one total exceptional class $E$, take $u+f-E,u-E,f-E$ as the
+first three. In both cases the remaining total exceptional classes
+complete the basis. In $H^\perp$ the roots $e_i-e_{i+1}$ for
+$1\le i\le4$ and $h_0-e_1-e_2-e_3$ give a negative $D_5$ Cartan
+matrix. Its determinant has absolute value four, the discriminant
+of $H^\perp$ since $H$ is primitive in a unimodular lattice.
+Thus $H^\perp\simeq D_5(-1)$.
+
+Let $\Lambda$ be generated by the classes of the exceptional curves
+of $\pi$. The strict transform $\widetilde C'$ maps isomorphically
+to the smooth curve $C'$. By adjunction $\widetilde C'^2=2$, so
+$\delta=\widetilde C'-H$ is a root in $H^\perp$. Pulling back
+$bC'\sim bH$ gives $\delta\in\Lambda\otimes\mathbb Q$.
+If $\delta\in\Lambda$, pushforward gives $C'\sim H$, contradicting
+the arithmetic genus one of a hyperplane section.
+
+Use the even-sum realization of $D_5$ in $\mathbb Z^5$, with
+roots $\pm\epsilon_i\pm\epsilon_j$ in the coordinate basis.
+Draw an edge $ij$ for each exceptional root supported on $i,j$.
+In each connected component change coordinate signs to make the
+roots on a spanning tree differences. They generate the zero-sum
+lattice there. The presence of any sum root enlarges it to the
+even-sum lattice, since such a root has coordinate sum $\pm2$.
+A root in the rational span but outside $\Lambda$ must have one
+coordinate in each of two distinct even-sum components. Indeed,
+if it meets a zero-sum component, both coordinates must lie there
+with opposite signs. Each even-sum component uses at least two
+coordinates, leaving only sizes $2,2$ or $2,3$ on five coordinates.
+Thus the exceptional lattice has type $4A_1$ or $A_3+2A_1$,
+and in either case $2\delta\in\Lambda$.
+
+Pushing down gives $2C'\sim2H$. Since $T$ is a complete intersection,
+a section cutting $2C'$ lifts to a quadric $h$ in $\PP^4$.
+On $T$, $h^b$ and $G^2$ are proportional, having the same divisor
+as sections of $\OO_T(2bH)$.
+
+\subsection{The conductor of the projection}
+Complete the four projection coordinates $w,x,y,z$ by $t$.
+Since the projection centre $p$ lies outside $T$, a defining
+quadric has nonzero $t^2$ coefficient. Completing its square and
+eliminating $t^2$ from the other gives equations
+\[
+             t^2=q,\qquad lt=f
+\]
+with $l$ linear and $q,f$ quadratic downstairs. Birationality gives
+$l\ne0$. On $l\ne0$ elimination gives $f^2-l^2q=0$. This polynomial
+is nonzero since the image is a surface, and defines $S$ by degree.
+In particular $l\nmid f$.
+
+Write $P=\CC[w,x,y,z]$ and put
+\[
+ A=P/(f^2-l^2q),\qquad \overline A=P[t]/(t^2-q,lt-f).
+\]
+In the free $P$-module $P[t]/(t^2-q)$ with basis $1,t$,
+the ideal of $lt-f$ is generated as a module by $(-f,l)$ and
+$(-lq,f)$. Modulo the image of $P$ the relations on $t$ are
+therefore exactly $l,f$. This gives
+\begin{equation}\label{eq:conductor_seq}
+ 0\longrightarrow A\longrightarrow\overline A
+ \longrightarrow(P/(l,f))(-1)\longrightarrow0.
+\end{equation}
+The annihilator of the quotient is the conductor $(l,f)A$,
+extending to $(l)\overline A$ upstairs. Thus the conductor scheme
+is the full plane conic $B=V(l,f)$, possibly a double line.
+Its inverse image is given over $B$ by $t^2=q|_B$.
+
+At the generic point of each reduced component of $B$ use a
+downstairs trivialization, and denote its residue field by $K$.
+The fibre algebra is $K[t]/(t^2-\bar q)$, and $h$ is a unit
+there since the image of its support is $C$. If the algebra is
+local, the residue of $h^2$ belongs to $K$. This is immediate for
+a repeated root. In a quadratic field extension the residue of
+$h$ has $b$-th power in $K^\times$, so its conjugate ratio is a
+$b$-th root of unity in $\CC$. Conjugating twice shows that the
+ratio is $\pm1$. Lemma~\ref{lem:descent} now descends $h^2$ at
+such a point even for a nonreduced conductor. If all the fibre
+algebras were local, $h^2$ would descend globally and lift to a
+quartic companion by the argument following Lemma~\ref{lem:descent}.
+This contradicts Corollary~\ref{cor:quartic_pencil}, which used
+only the normal case. Hence some component has split generic fibre.
+
+\subsection{The net of quadrics through the ribbon}
+Put $R=C'$. It spans $\PP^4$, since otherwise it would be a whole
+hyperplane section of $T$ by degree and unmixedness, contrary to
+its genus. Thus $R$ is a rational normal quartic. Let $Q_1,Q_2$
+define $T$. The complete intersection $Y=V(Q_1,Q_2,h)$ is
+Cohen--Macaulay with reduction $R$ and generic multiplicity two.
+Its nilradical $\mathcal N$ satisfies $\mathcal N^2=0$ by generic
+vanishing and purity. It is a torsion-free rank-one sheaf on $R$
+by the same purity, hence a line bundle. Adjunction gives
+$p_a(Y)=5$, so $0\to\mathcal N\to\OO_Y\to\OO_R\to0$ gives
+$\mathcal N\simeq\OO_{\PP^1}(-6)$. The conormal surjection
+$N^*_{R/\PP^4}\twoheadrightarrow\mathcal N$ determines a
+normal line subbundle by duality. The embedded tangent plane of
+$Y$ is spanned by this direction and the tangent line to $R$.
+Indeed the completed local extension by $\mathcal N$ splits by
+lifting a uniformizer of $R$, giving embedding dimension two.
+
+Identify the ambient vector space with $H^0(\PP^1,\OO(4))^*$.
+At $[s:t]\in\PP^1$, the linear forms vanishing on the tangent
+line are the binary quartics divisible by $\ell_{s,t}^2$, where
+$\ell_{s,t}$ is a linear form vanishing at $[s:t]$. This gives
+\[
+ N^*_{R/\PP^4}(1)\simeq H^0(\PP^1,\OO(2))\otimes\OO_{\PP^1}(-2).
+\]
+The twisted conormal quotient has degree $-6+4=-2$, so it is given
+by a constant nonzero functional $(a,b_1,c)$ on binary quadratics.
+A change of parameter acts by congruence on its symmetric matrix
+$\left(\begin{smallmatrix}a&b_1\\ b_1&c\end{smallmatrix}\right)$
+up to scalar. We may take $(a,b_1,c)=(1,0,0)$ or $(0,1,0)$
+according as the rank is one or two.
+
+Choose coordinates with $R(v)=(1,v,v^2,v^3,v^4)$. The normal
+coordinates of a vector $u$ in this trivialization are
+$u_{i+2}-2vu_{i+1}+v^2u_i$ for $i=0,1,2$. A representative of
+the chosen direction is
+\[
+ V(v)=(0,0,a,b_1+2av,c+2b_1v+3av^2).
+\]
+A basis of the six quadrics containing $R$ is
+\[
+ \begin{aligned}
+ q_2&=z_0z_2-z_1^2,& q_3&=z_0z_3-z_1z_2,\\
+ q_4&=z_0z_4-z_2^2,& q'_4&=z_1z_3-z_2^2,\\
+ q_5&=z_1z_4-z_2z_3,& q_6&=z_2z_4-z_3^2.
+ \end{aligned}
+\]
+Their directional derivatives at $R(v)$ along $V(v)$ are, in order,
+\[
+ a,\quad av+b_1,\quad av^2+2b_1v+c,\quad b_1v,\quad b_1v^2+cv,\quad cv^2.
+\]
+The three independent quadrics $Q_1,Q_2,h$ lie in the kernel of
+this derivative map, which has dimension three in either case.
+In rank one the kernel is spanned by $q'_4,q_5,q_6$.
+These are the minors of the catalecticant matrix in
+$z_1,z_2,z_3,z_4$ and cut out the cone over a twisted cubic,
+contradicting $\dim Y=1$. We are therefore in rank two, and
+the defining quadrics of $Y$ span the net
+\begin{equation}\label{eq:uniformnet}
+ \mathcal W=\langle z_0z_2-z_1^2,
+ z_0z_4-2z_1z_3+z_2^2,z_2z_4-z_3^2\rangle .
+\end{equation}
+The tangent plane at a finite parameter $v$ is spanned by
+$R(v),R'(v),V_0(v)$, where $V_0(v)=(0,0,0,1,2v)$.
+
+\subsection{The split fibre and the projection centre}
+\begin{proof}[Proof of Theorem~\ref{thm:genusone}]
+Let $B_1$ be a component of $B_{\mathrm{red}}$ with split generic fibre.
+It is a smooth line or conic of degree $d\in\{1,2\}$.
+On it, $q=L^2$ with $0\ne L\in H^0(B_1,\OO(1))$, since a
+rational square root of a regular section has no poles.
+The two graphs $D_\pm$ of $\pm L$ are isomorphic to $B_1$.
+The restrictions of $h$ to them are nonzero sections of the
+same line bundle of degree $2d$, proportional because their
+$b$-th powers agree. At each common zero the two points upstairs
+lie over a point of $C$ and must coincide by
+Lemma~\ref{lem:unique_lift}. All such zeros are therefore zeros of $L$.
+Comparing the degrees $2d$ and $d$ gives a point $P_0\in B_1$ with
+\[
+ m=\ord_{P_0}(h|_{D_+})=\ord_{P_0}(h|_{D_-})>k=\ord_{P_0} L\ge1.
+\]
+
+Trivialize by a nonzero downstairs coordinate and write the
+lifted arcs at $P_0$ as $A_\pm(u)$, with $u$ a parameter on $B_1$.
+Their difference is $2L(u)p$ for a representative of the projection
+centre, and they meet at $A_0\in R$. Each $Q\in\mathcal W$ has
+values $O(u^m)$ on both arcs. Hence
+\[
+ Q(A_+)-Q(A_-)=2L(u)\,dQ_{(A_++A_-)/2}(p)
+\]
+gives $dQ_{A_0}(p)=0$ since $m>k$. Thus $p$ lies in the ribbon
+tangent plane. The tangent to either arc lies there as well since
+$m\ge2$. Projection of the plane from $p$ is a line containing
+both projective tangents at $P_0$. They are well defined since
+projection embeds $R$ and both graphs. Consequently
+\begin{equation}\label{eq:uniformtangent}
+                         T_{P_0}C=T_{P_0}B_1 .
+\end{equation}
+
+Take $Q=lt-f$ in the pencil defining $T$. It is the unique
+member through $p$. Its polar at $p$ is the nonzero form $l$
+up to scalar. On the vector space $p^\perp/\langle p\rangle$,
+with orthogonality taken for $Q$, the induced quadratic form
+is $-f|_{l=0}$. Hence it defines exactly the conductor conic.
+
+Reversing the parameter if necessary, which preserves the net
+\eqref{eq:uniformnet}, take $A_0=R(v)$ with $v$ finite. Since $p$
+lies in the ribbon plane but off the tangent line to $R$, write
+\[
+ p=\alpha R(v)+\beta R'(v)+\gamma V_0(v),\qquad\gamma\ne0.
+\]
+Write $Q=\lambda q_2+\mu(q_4-2q'_4)+\nu q_6$. The vector $R(v)$ belongs
+to the radical of the restriction of $Q$ to the tangent plane.
+On the other two vectors its symmetric matrix is
+\[
+ M_v=-\begin{pmatrix}
+ \lambda+2\mu v^2+\nu v^4 & \mu+\nu v^2\\
+ \mu+\nu v^2 & \nu
+ \end{pmatrix},\qquad \det M_v=\lambda\nu-\mu^2 .
+\]
+By \eqref{eq:uniformtangent}, the tangent to $C$ lies in the
+conductor plane, so the polar pairing of $p$ and $R'(v)$ vanishes.
+Thus the first entry of $M_v(\beta,\gamma)^t$ is zero.
+The second is zero since $Q(p)=0$ and $\gamma\ne0$. In particular
+$\lambda\nu=\mu^2$. The first diagonal entry $Q(R'(v))$ is nonzero,
+for otherwise the kernel vector would force all entries of
+$M_v$ to vanish, hence $\lambda=\mu=\nu=0$.
+
+In even and odd coordinates the ambient matrix of $Q$ has blocks
+\[
+ \begin{pmatrix}0&\lambda/2&\mu/2\\ \lambda/2&\mu&\nu/2\\\mu/2&\nu/2&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}-\lambda&-\mu\\-\mu&-\nu\end{pmatrix}.
+\]
+The odd block has rank one. The even block has determinant
+$\mu(\lambda\nu-\mu^2)/4=0$ and rank two since $\lambda$ or $\nu$ is
+nonzero. Thus $Q$ has rank three. Splitting off a hyperbolic
+plane containing the isotropic nonradical vector $p$ shows that
+the induced form on $p^\perp/\langle p\rangle$ has rank one.
+The conductor is a double line whose reduced support $B_1$ is
+the projectivized radical. By \eqref{eq:uniformtangent}, the
+image of $R'(v)$ must belong to this radical. This contradicts
+$Q(R'(v))\ne0$ and excludes the last possible fibre type.
+\end{proof}
+
+\section{Plane sections of geometric genus two}\label{sec:genustwo}
+
+\begin{theorem}\label{thm:genustwo}
+Let $C\subset\PP^3_{\CC}$ be a smooth rational quartic and $S$ an
+integral quartic surface whose general plane section has geometric
+genus two. There is no form $G$ of positive degree with
+$(S\cap V(G))_{\rm red}=C$.
+\end{theorem}
+
+\begin{proof}
+Suppose that such a $G$ exists. We resolve the generic singularity
+of $S$ by blowing up a line. The resulting conic bundle has at most
+two curves contracted over $C$. Their intersection numbers will
+force a section to meet a double fibre in the smooth locus of the
+surface.
+
+\subsection*{The conic bundle}
+A general plane section has arithmetic genus three, so its total
+delta invariant is one. By Bertini it is smooth off the singular
+locus of $S$. Each intersection with a singular curve contributes
+at least one to the delta invariant. Thus the reduced singular
+locus in dimension one is a line $L$, and the general transverse
+section is a node or a cusp.
+
+Let $Y=\operatorname{Bl}_L\PP^3$, with hyperplane pullback $H$,
+exceptional divisor $E$ and plane-pencil class $f=H-E$.
+The strict transform $X\sim4H-2E$ of $S$ cuts a conic on every
+fibre of the $\PP^2$-bundle $Y\to\PP^1$. Indeed a whole plane
+fibre would be a component of $X$, which is integral and dominates
+the base. Let $\eta:X\to S$ be the induced map and $D$ the strict
+transform of $C$.
+
+The blowup resolves the general transverse node or cusp. In affine
+coordinates with $L=(y=z=0)$, write $z=wy$. The local equation
+of $X$ is
+\[
+ \Phi=F_2(x,1,w)+yF_3(x,1,w)+y^2F_4(1,w),
+\]
+where $F_i$ is the part of degree $i$ in the normal variables,
+with coefficients of homogeneous degree $4-i$ on $L$ before
+dehomogenizing. On $E=L\times\PP^1$ the quadratic part $Q_2$
+has bidegree $(2,2)$. The positive-dimensional fibres of $\eta$
+are precisely the curves $R_p=\{p\}\times\PP^1$ where
+$Q_2(p,-)=0$ identically. There are at most two such points $p$.
+
+Any singular curve of $X$ would have to be one of the $R_p$.
+If $X$ is singular along $R_p$, then $F_2(p,-)$,
+$\partial_x F_2(p,-)$ and $F_3(p,-)$ vanish identically.
+The original quartic has multiplicity four at $p$ and is a cone.
+Its plane base has geometric genus two. The nonplanar curve $C$
+would dominate the normalization of that base, contrary to
+Riemann--Hurwitz. Thus $X$ has only isolated singularities and is
+normal by Serre's criterion. Each $R_p$ contains at most three
+singular points, the common zeros of a binary quadratic and a
+binary cubic which do not both vanish identically.
+
+The conic fibration is flat by the relative Cartier description.
+Every fibre, including a double line, has $h^0(\OO)=1$ and
+$h^1(\OO)=0$ by the plane conic sequence. Cohomology and base
+change gives $\chi(\OO_X)=1$. By generic smoothness and Tsen's
+theorem the generic conic is a projective line over $\CC(t)$.
+Thus $X$ is rational. On a resolution $M\to X$, Leray gives
+$\sum_q p_g(X,q)=\chi(\OO_X)-\chi(\OO_M)=0$.
+Since $X$ is Gorenstein, all its singularities are Du Val.
+Take the minimal resolution, which is crepant. On $Y$ one has
+$H^3=1$, $H^2E=0$, $HE^2=-1$, $E^3=-2$. Adjunction gives on $M$,
+using pullbacks of the indicated classes,
+\[
+ H^2=4,\qquad Hf=2,\qquad f^2=0,\qquad K_M=f-H,\qquad K_M^2=0.
+\]
+Rationality and Noether's formula give $\rho(M)=10$.
+The Du Val exceptional curves are independent and orthogonal to
+the nondegenerate plane spanned by $H$ and $f$. Hence
+\begin{equation}\label{budget}
+ \sum_{q\in\Sing X}\mu_q\le8 .
+\end{equation}
+
+\subsection*{The companion divisor}
+The proper birational map $D\to C$ is finite, hence an isomorphism
+since $C$ is smooth. The same holds for its strict transform
+$\widetilde D\subset M$. By Lemma~\ref{lem:carrier}, writing
+$s=\deg G$, we have
+\[
+ \operatorname{div}_X(\eta^*G)=sD+\sum_i t_i R_i,\qquad t_i>0,
+\]
+where the $R_i$ are exactly the contracted curves with images on $C$.
+They are disjoint. Put $\lambda_i=t_i/s$, so
+$H\sim_{\mathbb Q}D+\sum_i\lambda_iR_i$. Write $k=fD$.
+Nonplanarity gives $k\ge1$. Since $fR_i=1$, we obtain
+\begin{equation}\label{dichotomy}
+ k+\sum_i\lambda_i=2,\qquad \length(C\cap L)=ED=4-k.
+\end{equation}
+The second equality follows by restricting the blown-up ideal to $C$.
+Adjunction gives $\widetilde D^2=2-k$ and $\widetilde R_i^2=-3$,
+since $K_M=f-H$ and the $\widetilde R_i$ are smooth rational curves.
+If any $R_i$ occurs, $k=1$ and $D$ is a section. It meets $R_i$
+in one point $q_i$ since $D\to C$ is an isomorphism and the whole
+fibre over $\eta(R_i)$ is $R_i$. Their tangent directions at
+$q_i$ are distinct, as $d\eta$ kills the tangent of $R_i$ but is
+injective on that of $D$.
+
+\subsection*{Mixed intersections at a Du Val point}
+By crepancy, the self-intersection correction $c$ in
+Lemma~\ref{lem:ade} is the increase of the self-intersection
+number on passing from the strict transform on $M$ to the curve
+on $X$. For two smooth curves with distinct tangent directions
+at a singular point, let $\alpha,\beta$ denote their local
+self-corrections and $\gamma$ their local intersection on $X$.
+
+The ordinary blowup of the point separates the curves and is crepant by
+hypersurface adjunction. It is normal. In quadratic rank at least
+two the exceptional conic has at most one singular point. In rank
+one, write the equation as a square plus a plane germ of order
+three, using the Du Val equations. The blowup is smooth off the
+finitely many roots of the cubic initial form on the exceptional
+double line. Thus in both cases the partial blowup is a hypersurface
+with isolated singularities. Its singularities are rational by
+Leray, hence Du Val. Resolving them gives the minimal resolution,
+since this composite resolution is crepant. The mixed correction
+is therefore the inverse Cartan entry for the two marks.
+
+For $A_{n-1}$ at least one mark is an end. Indeed for $n\ge3$
+the radical of the quadratic part is a line, and a tangent
+outside it gives an end in the coordinates $uv=t^n$. For $A_1$
+there is only one vertex. Numbering from the chosen end we get
+\begin{equation}\label{mixedA}
+ \alpha=(n-1)/n,\qquad \beta=j(n-j)/n,\qquad \gamma=(n-j)/n,
+ \qquad 1\le j<n .
+\end{equation}
+In quadratic rank one, the two directions give different roots of
+the cubic initial form. Thus the type is $D_n$ and at least one
+root is simple. On the first blowup the exceptional divisor is
+$2P$ with $(2P)^2=-2$. Each lifted curve has intersection $1/2$
+with $P$ because its multiplicity at the original point is one.
+Since the lifts are disjoint, the correction contributed by $P$
+is $(1/2)^2/(-P^2)=1/2$ for both self-intersections and the mixed
+intersection. At the simple root the strict-transform equation has
+nondegenerate quadratic part $U^2+ctv+at^2$ with $c\ne0$.
+The resulting $A_1$ contributes another $1/2$ to that self-intersection.
+Up to exchange the possibilities therefore satisfy
+\[
+ \alpha=1,\qquad\beta\in\{1,n/4\},\qquad\gamma=1/2
+\]
+by Lemma~\ref{lem:ade}.
+
+\subsection*{Zero or one contracted curve}
+With no $R_i$ in the divisor we have $D\sim_{\mathbb Q}H$ and $k=2$.
+Thus $D^2=4$ and $\widetilde D^2=0$, so the total correction is four.
+By Lemma~\ref{lem:degree} the quartic gradient has total vanishing
+order at most nine on $C$. At each point over $L$ choose a chart as
+above and let $m=\ord_D y$ at that point. If the gradient of $\Phi$
+has order $r'$ along $D$ there, differentiating
+$F=y^2\Phi(x,y,z/y)$ shows that all partials of $F$ on $C$ have
+order at least $m+r'$. Away from $L$ the orders agree. As
+$\sum m=2$ by \eqref{dichotomy}, we have $\sum r'\le7$.
+Lemma~\ref{lem:ade} and \eqref{budget} now give the contradiction
+$0\le8+2\cdot7-6\cdot4=-2$.
+
+With one contracted curve, $H\sim_{\mathbb Q}D+R$ and
+$\widetilde D^2=1$, $\widetilde R^2=-3$. Intersecting with $D,R$
+gives equal total self-corrections $c=3-DR$. If $q=D\cap R$ is
+smooth on $X$, then $DR=1$ and $c=2$. By \eqref{budget} and
+$c_p\le\mu_p/2$, all marks on both curves must be $A_1$ points.
+This requires four singular points on $R$, exceeding three.
+If $q$ has type $A_{n-1}$, the rank required by \eqref{mixedA}
+and the remaining marks is at least
+\[
+ (n-1)+2(c-\alpha)+2(c-\beta)
+ =7+\frac n2+\frac2n(j+1-n/2)^2>8 .
+\]
+For $n=2$ the expression is nine. In type $D_n$ we have
+$c=5/2$, $\alpha=1$ and $\beta<n/2$. The required rank exceeds
+$n+10-2(1+n/2)=8$.
+
+\subsection*{Two contracted curves}
+Now $\lambda_1+\lambda_2=1$. For each $R_i$ write $m_i$ for
+the sum of Du Val ranks on it, $a_i$ for the self-correction of
+$D$ at $q_i$ (zero at a smooth point), $b_i$ for the total
+self-correction of $R_i$ and $g_i=DR_i$. Write $c_D$ for the total
+self-correction of $D$. Since $R_i^2=-3+b_i$, $HR_i=0$ and $HD=4$,
+\begin{equation}\label{weights}
+ \lambda_i=\frac{g_i}{3-b_i},\qquad
+ c_D=3-\sum_i\lambda_i g_i,\qquad
+ m_1+m_2+2(c_D-a_1-a_2)\le8 .
+\end{equation}
+Indeed the last inequality uses $c\le\mu/2$ at the marks of $D$
+outside the two disjoint curves $R_i$.
+
+Every coefficient of $Q_2$ vanishes at both $p_i=\eta(R_i)$.
+Since these coefficients are quadratic on $L$, we have
+$Q_2=c(x)P(w)$ for a fixed binary quadratic $P$
+and a quadratic $c$ with simple roots. If the general transverse
+type is nodal, $P$ has two distinct roots. By the $x$ derivative of
+$\Phi$ these are the only possible singularities on each $R_i$.
+There $\Phi_{xw}\ne0$ and $\Phi_{ww}=0$, so each singularity
+is of type $A$ and $R_i$ has an end mark. In the cuspidal case
+$P$ has a double root and each $R_i$ has at most one singularity.
+
+Suppress the index $i$ and put
+\[
+ \Delta=m-2a+4-2\lambda(5+g).
+\]
+By \eqref{weights} and the sum of the weights,
+$\Delta_1+\Delta_2=m_1+m_2+2(c_D-a_1-a_2)-8\le0$.
+We show that $\Delta\ge0$ and determine its equality cases.
+Throughout $m\le8$, $b<3$ and $0<\lambda<1$.
+
+\smallskip\noindent
+\emph{A smooth intersection point.}
+Here $a=0$, $g=1$, so $\Delta=m+4-12/(3-b)$.
+In the nodal case write $m=u+v$, assigning rank zero to any
+smooth root. Concavity gives
+\[
+ b=\frac{u}{u+1}+\frac{v}{v+1}\le\frac{2m}{m+2},
+ \qquad\Delta\ge\frac{m(m-2)}{m+6}.
+\]
+At $m=1$ the exact value is $1/5$. Equality $\Delta=0$ requires
+$u=v=0$ or $u=v=1$. In the cuspidal case, when $1\le m\le6$,
+Lemma~\ref{lem:ade} gives $b\le(m+1)/4$ and
+$(m+4)(11-m)>48$. For $m=7,8$ the same list with $b<2$ gives
+$b\le15/8$. Thus the cuspidal case has equality only for $m=0$.
+
+\smallskip\noindent
+\emph{A common point of type $A_{n-1}$.}
+Put $x=g=(n-j)/n$ as in \eqref{mixedA}. If $R_i$ has the end
+mark, allow a further end of rank $k\ge0$ on it, taking $k=0$
+in the cuspidal case. Then $m=n-1+k$, $a=nx(1-x)$ and
+$w=3-b=1+1/n+1/(k+1)$. Consequently
+\[
+ w\Delta=2(nw-1)x^2-2(nw+5)x+(n+3+k)w .
+\]
+For $n=2$ substitute $x=1/2$ to obtain $(4+k)w-11/2>0$.
+For $n\ge3$ the quadratic is positive, since
+\begin{align*}
+ &(k+1)^2\bigl(2(nw-1)(n+3+k)w-(nw+5)^2\bigr)\\
+ &\quad=2(n+1)k^3+(n^2+4n-24)k^2
+       +(4n^2+2n-50)k+4n^2+4n-24\\
+ &\quad\ge (k^2-1)(8k-3)+21>0 .
+\end{align*}
+If $R_i$ has an interior mark, we are in the cuspidal case and
+$D$ has the end mark. Now $3\le n\le9$, $m=n-1$, and
+\[
+ (3-b)\Delta=n(n+1)x^2-(n^2+n+12)x+3(n+1+2/n).
+\]
+The negative of its discriminant is
+$n^3(10-n)+n(12-n)-120>0$, since $n^3(10-n)\ge189$ in this range.
+
+\smallskip\noindent
+\emph{A common point of type $D_n$.}
+Here $4\le m=n\le8$ and $g=1/2$. If $a=1$ then
+$(3-b)\Delta\ge(n+2)(3-n/4)-11/2>0$. Otherwise $b=1$ and
+$(3-b)\Delta\ge2(n/2+4)-11/2>0$.
+
+Thus both gaps vanish. The possible weights are $1/3$ and $1/2$,
+so their sum forces both to be $1/2$. The transverse type is nodal
+and each $R_i$ contains two $A_1$ points away from $D$.
+Let $w_1,w_2$ be the roots of $P$. At all four points $(p_i,w_j)$
+the derivative $\Phi_y=F_3(p_i,1,w_j)$ vanishes. For fixed $j$
+this linear form on $L$ has two distinct zeros and hence vanishes
+identically. The fibre over $w_j$ has equation $y^2F_4(1,w_j)=0$,
+with nonzero coefficient since no plane is contained in $X$.
+It is a double line. On the reduced line the base derivative is
+a nonzero multiple of $c(x)$, so the two points already found are
+the only singularities of $X$ on that fibre. At a smooth point of
+$X$ a local base parameter cuts twice the reduced line and has even
+order on any section through that point. But $D$ avoids the two
+singularities and is a section, on which that order must be one.
+\end{proof}
+
+\section{The degree bound and its scope}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quartic_complete}]
+First take $k=\CC$. No plane contains $C$. A quadratic equation is
+also impossible, since the classes $(1,3)$ and $(1,1)$ on the
+quadric of Lemma~\ref{lem:quadric} are not rationally proportional.
+Craighero and Gattazzo \cite{CG89} exclude a cubic equation.
+
+Suppose one of the equations has degree four, say $F$. By
+Lemma~\ref{lem:carrier}, $S=V(F)$ is integral and smooth at the
+generic point of $C$. Theorem~\ref{thm:normal_quartic} excludes
+a normal $S$. Otherwise the general plane section has geometric
+genus zero, one or two by Section~\ref{sec:normalization}.
+Theorems~\ref{nm:thm:genuszero-quartic}, \ref{thm:genusone}
+and~\ref{thm:genustwo} exclude these three cases. This proves
+the bound over $\CC$.
+
+For an arbitrary algebraically closed $k$ of characteristic zero,
+choose a parametrization $\PP^1_k\xrightarrow{\sim} C$ by four
+binary quartics. The forms and the parametrization are defined over
+a finitely generated extension $k_0$ of $\mathbb Q$ in $k$. The map
+is a closed embedding over $k_0$ by faithfully flat descent. Equality
+of the two closed supports descends as well, since base change to $k$
+is surjective on points. Equality of supports persists under field
+extension, as the inverse images of the two closed sets agree. An
+embedding $k_0\hookrightarrow\CC$ would thus give a complex example
+of the same degrees, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:macaulay}]
+On the Segre quadric the parametrization \eqref{eq:macaulay}
+is the graph of the morphism $[s:t]\mapsto[s^3:t^3]$.
+It is a closed embedding and the hyperplane bundle pulls back to
+$\OO_{\PP^1}(4)$. Apply Theorem~\ref{thm:quartic_complete}.
+\end{proof}
+
+\subsection{Local indices and the companion degree}
+On a normal surface the least companion degree has a useful local
+description once existence is assumed. We spell out the relation
+with the Cartier indices, following the divisor class criterion of
+Hartshorne and Polini \cite[Proposition~7.1]{HPDiv}.
+
+\begin{proposition}\label{prop:index-degree}
+Let $S\subset\PP^3_{\CC}$ be an integral normal surface of degree
+$s$, and let $C\subset S$ be a smooth integral curve of degree $d$
+admitting a companion. For $p\in C\cap\Sing S$ let $i_p$ be the least
+positive integer for which $i_p C$ is Cartier near $p$. Set
+\[
+ i=\operatorname{lcm}\{i_p:p\in C\cap\Sing S\},
+\]
+with $i=1$ if the set is empty. Then $s\mid di$, and the possible
+companion degrees are precisely the positive multiples of $di/s$.
+\end{proposition}
+\begin{proof}
+A companion of degree $b$ gives $aC\sim bH_S$ for some $a>0$,
+where $ad=bs$. Thus the local indices exist and $i\mid a$. The
+divisor $iC$ is Cartier on all of $S$. Writing $a=ki$, we obtain
+\[
+                       k[iC]=b[H_S]\quad\text{in }\operatorname{Pic}(S).
+\]
+The Picard group of a complete intersection of dimension at least
+two is torsion-free and its hyperplane class is indivisible
+\cite[Theorem~1.1.8]{CZ}. To apply this, divide the relation by
+$\gcd(k,b)$ using torsion-freeness. If $k',b'$ are the resulting
+coprime integers, B\'ezout's identity shows that $[H_S]$ is divisible
+by $k'$. Hence $k'=1$, so $k\mid b$ and
+$iC\sim (b/k)H_S$ with $b/k=di/s$. The corresponding section
+lifts to a form on $\PP^3$ by the hypersurface sequence. Its powers
+realize all the stated degrees.
+\end{proof}
+
+\begin{corollary}\label{cor:quintic}
+If a normal quintic surface is a carrier of a smooth rational
+quartic, then $5\mid i$ and $i\ge10$. The least companion degree
+is $4i/5$, hence is at least eight. In particular the local indices
+on the curve cannot all belong to $\{1,5\}$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:index-degree} with $(s,d)=(5,4)$.
+The value $i=5$ would give a quartic companion, contrary to
+Theorem~\ref{thm:quartic_complete}.
+\end{proof}
+
+For instance this excludes a normal quintic with only ordinary
+double points, and also one whose singularities along $C$ are all
+of type $A_4$. The local orders of smooth curves at those points
+are respectively two and five \cite[Proposition~5.3]{Jaffe}.
+
+\subsection{Intersection estimates in higher degree}
+
+\begin{proposition}\label{prop:higher}
+Let $S$ be an integral normal surface of degree $s\ge4$ in $\PP^3_{\CC}$
+and suppose a smooth rational quartic $C\subset S$ admits a
+companion. With the local invariants of Section~\ref{sec:normal},
+\begin{equation}\label{eq:higher}
+ \sum c_p=4s-14+\frac{16}{s},\quad
+ \sum r_p\le4s-7,\quad
+ \sum\nu_p\le\frac{2s^3-6s^2+7s-3}{3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Intersecting the divisor of a companion with $H_S$ gives
+$C\sim_{\mathbb Q}(4/s)H_S$. Thus $C^2=16/s$ and
+$K_SC=4(s-4)$. Subtracting the adjunction identity on the
+resolution from $C^2+K_SC$ gives the first formula. The normal
+derivative lies in $\OO_{\PP^1}(4s-7)^{\oplus2}$ and is nonzero
+since $S$ is normal, giving the second.
+
+The same local smoothing argument as in Lemma~\ref{lem:budgets}
+bounds the sum of the negative indices by $b_2^-(S_t)$ for a
+smooth surface of degree $s$. The tangent bundle sequence gives
+$c_2(S_t)=s(s^2-4s+6)$ as a Chern number. Since $q(S_t)=0$,
+we have $b_2(S_t)=c_2(S_t)-2$. The Hodge index theorem gives
+$b_2^+(S_t)=1+2p_g(S_t)$ with $p_g(S_t)=\binom{s-1}{3}$ by
+adjunction. Subtraction gives the last bound.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Put $N_s=(2s^3-6s^2+7s-3)/3$ and
+$L_s=\operatorname{lcm}(1,2,\ldots,N_s+1)$.
+If a normal surface of degree $s\ge4$ with only Du Val points
+along a smooth rational quartic $C$ admits a companion for $C$,
+then it admits one of degree at most $4L_s/s$.
+\end{corollary}
+\begin{proof}
+At a Du Val point $\mu_p=\nu_p\le N_s$. By
+\cite[Proposition~5.3]{Jaffe}, the index of a marked
+$A_{n-1,j}$ is $n/\gcd(n,j)$. For type $D$ it is two or four,
+and for types $E_6$ and $E_7$ it is three and two, respectively.
+In every case $i_p\le\mu_p+1$. Hence each $i_p$ divides $L_s$,
+and we apply Proposition~\ref{prop:index-degree}.
+\end{proof}
+
+This upper bound is uniform in the surface once $s$ is fixed.
+The corresponding intersection estimates explain why degree five
+requires further information. For a normal quintic carrier we get
+\[
+ \sum c_p=46/5,\qquad \sum r_p\le13,\qquad \sum\nu_p\le44 .
+\]
+The upper bound on $\sum\Theta_p$ is now $74/5$. The strict local
+inequality $\Theta_O>1$ used for a quartic would no longer suffice.
+
+\subsection{A bound in degree five}
+
+For quintics the sum of the corrections has denominator five.
+If the denominator of a local correction contains a larger power of
+a prime than occurs in the sum, that power must occur at another
+point. We use this observation to sharpen Corollary~\ref{cor:finite}.
+
+\begin{proposition}\label{prop:quintic-bound}
+Suppose a normal quintic surface is a carrier of a smooth rational
+quartic $C$ and has only Du Val points along $C$. Its least companion
+degree $b_{\min}$ satisfies
+\[
+             8\le b_{\min}\le672,\qquad 4\mid b_{\min}.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the notation of Proposition~\ref{prop:index-degree}, with $x$
+denoting a singular point on $C$. For each prime $q$ dividing $i$
+let $Q=q^{v_q(i)}$ be its full power in $i$. Define
+\[
+ t_Q=
+ \begin{cases}
+ 1 & Q=5,\\
+ 3 & q\equiv3\pmod 4,\\
+ 2 & \text{otherwise}.
+ \end{cases}
+\]
+We claim that
+\begin{equation}\label{eq:prime-cost}
+ \sum_{Q}t_Q(Q-1)\le\sum_{x\in C\cap\Sing S}\mu_x\le44 .
+\end{equation}
+The second inequality holds by \eqref{eq:higher}, since
+$\mu_x=\nu_x$ at the points in the sum.
+
+We prove the first by assigning integers $w_{x,Q}$ which vanish
+unless $Q\mid i_x$. When $Q\mid i_x$ and $x$ is of type $A_{n-1}$,
+put
+\[
+ w_{x,Q}=
+ \begin{cases}
+ t_Q & qQ\mid n,\\
+ 2 & qQ\nmid n,\ n\ne Q,\ t_Q=3,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+At a point of type $D$ or $E$ with $Q\mid i_x$, put $w_{x,Q}=t_Q$,
+except that for index four in type $D$ we put $w_{x,4}=1$.
+
+First we verify the local inequality
+\begin{equation}\label{eq:prime-local}
+                  \sum_Q w_{x,Q}(Q-1)\le\mu_x .
+\end{equation}
+In types $D,E$ this follows from the indices listed above. In
+particular an $E_6$ point contributes $3(3-1)=6$, and an index-four
+point contributes three. In type $A_{n-1}$ factor $n$ into its full
+prime powers $v$. If $qQ\mid n$, the corresponding factor
+$v\ge qQ$ satisfies $v-1\ge t_Q(Q-1)$ since $t_Q\le q$.
+If $n$ is a prime power, the only other possibility with a nonzero
+contribution is $n=Q$, which contributes $n-1$.
+
+For at least two distinct prime factors we use
+\[
+       n-1\ge\sum_v(v-1)+\sum_{v\ {\rm odd}}(v-1).
+\]
+Indeed, expand $\prod_v(1+(v-1))$. If an even factor occurs,
+its pairwise products with the odd factors give the second sum.
+If all factors are odd, the product of the first two differences
+dominates their sum since each is at least two. Pairing each
+remaining difference with the first covers the rest. This proves
+\eqref{eq:prime-local}, since a second copy of $Q-1$ for $v=Q$
+can be required only for an odd factor.
+
+We next show $\sum_x w_{x,Q}\ge t_Q$. This is automatic for $Q=5$.
+Suppose the inequality fails. At any contributing $A_{n-1,j}$
+point we then have $v_q(n)=v_q(Q)$ and $q\nmid j$ by the index
+formula. Consequently $c_x=j(n-j)/n$ has denominator divisible by
+$Q$ in lowest terms. The only other possible contributing type is
+$D_n$ with $n$ odd and index four, where $c_x=n/4$ has the same
+property. At every point the denominator of $c_x$ divides $i_x$,
+as is also clear from the pullback of $i_x C$ on the crepant
+resolution. Thus a single contributing point is impossible, since
+the denominator of $\sum_x c_x=46/5$ is not divisible by $Q$.
+
+There must therefore be two contributing points, both of weight
+one, and $t_Q=3$. By construction both have type $A_{Q-1}$.
+Writing $j_1,j_2$ for the marks, multiply the correction identity
+by $Q$ and reduce modulo $q$. All other terms vanish modulo $q$,
+so $j_1^2+j_2^2\equiv0\pmod q$. Both marks are units modulo $q$,
+contradicting $q\equiv3\pmod4$. Summing \eqref{eq:prime-local}
+now proves \eqref{eq:prime-cost}.
+
+By Corollary~\ref{cor:quintic}, $5\mid i$. A factor $Q\ge25$ for
+$q=5$ would alone require at least $48$, so $v_5(i)=1$. The
+remaining terms in \eqref{eq:prime-cost} sum to at most $40$.
+Among primes at least seven only $7,11,13,17$ are possible,
+each to the first power. The two smallest contributions are
+$18$ and $24$, so at most one occurs. Write
+$i=5P\,2^a3^b$, where $P$ is this prime or one. The remaining
+inequality is $2(2^a-1)+3(3^b-1)\le R$, with $R$ as below.
+For each column it suffices to take $b=0,1,2$ and the largest
+power of two allowed for that $b$.
+\[
+\begin{array}{c|rrrrr}
+ P & 1 & 7 & 11 & 13 &17\\ \hline
+ R & 40 &22 &10 &16 &8\\
+ \max 2^a3^b & 72 &24 &6 &12 &6\\
+ \max (5P\,2^a3^b) &360 &840 &330 &780 &510
+\end{array}
+\]
+Thus $i\le840$. Since $b_{\min}=4i/5$, the result follows.
+\end{proof}
+
+The bound concerns the least degree on a fixed surface. It gives
+no existence assertion for any of the integers in the range.
+
+\subsection{The remaining degree questions}
+For a curve admitting two set-theoretic equations define
+\[
+ a(C)=\min_{V(F,G)_{\rm red}=C}\min\{\deg F,\deg G\}.
+\]
+Taking powers of a given pair makes both degrees arbitrarily large
+without changing the support. The minimum in this definition is
+therefore essential. Theorem~\ref{thm:quartic_complete} yields
+$a(C)\ge5$ whenever $a(C)$ is defined for a smooth rational quartic.
+
+\begin{question}
+Can a quintic surface be a carrier of a smooth rational quartic?
+\end{question}
+
+\begin{question}
+Can one give an effective numerical upper bound for $a(C_0)$,
+conditional only on the existence of a two-equation presentation
+of Macaulay's curve in characteristic zero?
+\end{question}
+
+Such a bound would leave finitely many choices for the smaller
+degree. One would still need to control the other equation as the
+surface varies. Corollary~\ref{cor:finite} does this for normal
+surfaces with Du Val points along the curve. For nonnormal surfaces,
+the orders in \eqref{eq:min-degree} can also depend on the gluing
+along the conductor. We leave the existence of two equations for
+$C_0$ unresolved.
+
+\section*{Supplementary calculations}
+The proofs above use no computer enumeration. The supplementary
+files give reproducible checks of numerical and polynomial identities.
+The script \nolinkurl{verify_local_identities.py} checks the marked
+Du Val estimates in the relevant rank ranges.
+The script \nolinkurl{verify_ribbon.py} checks the directional
+derivatives and the two matrix computations in
+Section~\ref{nm:sec:genusone}. The script
+\nolinkurl{verify_two_fibres.py} independently checks the numerical
+possibilities in \eqref{weights} by exact rational arithmetic.
+The geometric exclusion of the equality case is given at the end
+of Section~\ref{sec:genustwo}. Finally,
+\nolinkurl{verify_quintic_indices.py} checks the local inequalities,
+the denominator argument and the table in
+Proposition~\ref{prop:quintic-bound}.
+
+\section*{Use of artificial intelligence}
+The author used ChatGPT (OpenAI) to explore proof strategies, develop
+intermediate arguments, perform symbolic calculations, prepare and
+test the supplementary scripts, and draft and revise the manuscript.
+The author is responsible for the mathematical arguments, attribution
+and final text.
+
+\begin{thebibliography}{99}
+
+\bibitem{Arnold1976}
+V.~I. Arnol'd,
+\href{https://doi.org/10.1007/BF01390134}{\emph{Local normal forms of functions}},
+Invent. Math. \textbf{35} (1976), 87--109.
+
+\bibitem{Boratynski}
+M. Boraty\'nski,
+\href{https://seminariomatematico.polito.it/rendiconti/cartaceo/48-4/449.pdf}%
+{\emph{On the curves of contact on surfaces in a projective space~II}},
+Rend. Sem. Mat. Univ. Politec. Torino \textbf{48} (1990), no.~4, 439--455.
+
+\bibitem{CZ}
+S. Cotner and B. Zavyalov,
+\href{https://doi.org/10.1112/S0010437X24007231}%
+{\emph{Lefschetz theorems in flat cohomology and applications}},
+Compos. Math. \textbf{160} (2024), no.~8, 1850--1870.
+
+\bibitem{CG86}
+P.~C. Craighero and R. Gattazzo,
+\href{https://www.numdam.org/item/RSMUP_1986__76__177_0/}%
+{\emph{The curve \(\widetilde{\mathcal C}_4=
+(\lambda^4,\lambda^3\mu,\lambda\mu^3,\mu^4)\subset\PP^3_k\)
+is not set-theoretic complete intersection of two quartic surfaces}},
+Rend. Sem. Mat. Univ. Padova \textbf{76} (1986), 177--200.
+
+\bibitem{CG89}
+P.~C. Craighero and R. Gattazzo,
+\href{https://www.numdam.org/item/RSMUP_1989__81__171_0/}%
+{\emph{No rational nonsingular quartic curve \(\mathcal C_4\subset\PP^3\)
+can be set-theoretic complete intersection on a cubic surface}},
+Rend. Sem. Mat. Univ. Padova \textbf{81} (1989), 171--192.
+
+\bibitem{DolgachevBook}
+I.~V. Dolgachev,
+\href{https://doi.org/10.1017/CBO9781139084437}%
+{\emph{Classical Algebraic Geometry: A Modern View}},
+Cambridge University Press, Cambridge, 2012.
+
+\bibitem{Durfee1978}
+A.~H. Durfee,
+\href{https://doi.org/10.1007/BF01420624}%
+{\emph{The signature of smoothings of complex surface singularities}},
+Math. Ann. \textbf{232} (1978), no.~1, 85--98.
+
+\bibitem{EGHP}
+D. Eisenbud, M. Green, K. Hulek, and S. Popescu,
+\href{https://doi.org/10.1353/ajm.2006.0043}%
+{\emph{Small schemes and varieties of minimal degree}},
+Amer. J. Math. \textbf{128} (2006), no.~6, 1363--1389.
+
+\bibitem{EV}
+D. Eisenbud and A. Van de Ven,
+\href{https://doi.org/10.1007/BF01450541}%
+{\emph{On the normal bundles of smooth rational space curves}},
+Math. Ann. \textbf{256} (1981), no.~4, 453--463.
+
+\bibitem{HPDiv}
+R. Hartshorne and C. Polini,
+\href{https://doi.org/10.1090/S0002-9947-2015-06228-X}%
+{\emph{Divisor class groups of singular surfaces}},
+Trans. Amer. Math. Soc. \textbf{367} (2015), no.~9, 6357--6385,
+\href{https://arxiv.org/abs/1301.3222}{arXiv:1301.3222}.
+
+\bibitem{HPModules}
+R. Hartshorne and C. Polini,
+\href{https://doi.org/10.1007/s00209-020-02676-5}%
+{\emph{Quasi-cyclic modules and coregular sequences}},
+Math. Z. \textbf{299} (2021), nos.~1--2, 123--138.
+
+\bibitem{HH}
+M. Hellus and R. H\"ubl,
+\href{https://doi.org/10.1080/00927872.2014.975350}%
+{\emph{A result on Macaulay's curve}},
+Comm. Algebra \textbf{44} (2016), no.~2, 479--485.
+
+\bibitem{IshiiNakayama2004}
+Y. Ishii and N. Nakayama,
+\href{https://doi.org/10.2969/jmsj/1191334093}%
+{\emph{Classification of normal quartic surfaces with irrational singularities}},
+J. Math. Soc. Japan \textbf{56} (2004), no.~3, 941--965.
+
+\bibitem{Jaffe}
+D.~B. Jaffe,
+\emph{Applications of iterated curve blow-up to set theoretic complete
+intersections in \(\PP^3\)},
+J. Reine Angew. Math. \textbf{464} (1995), 1--45,
+\href{https://arxiv.org/abs/alg-geom/9410008}{arXiv:alg-geom/9410008}.
+
+\end{thebibliography}
+
+\end{document}
